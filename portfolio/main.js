@@ -1,6 +1,21 @@
 import './style.css';
 
-import { projects, categories, explorations } from './content.js';
+import { categories, escapeHtml, initialContent, renderData } from './site-data.js';
+
+const editingPreview = window.parent !== window && new URLSearchParams(location.search).has('editing');
+let projects;
+let explorations;
+let badgeProfile;
+
+function renderSite(content) {
+const data = renderData(content);
+const { profile, rawProfile, grid } = data;
+({ projects, explorations } = data);
+badgeProfile = rawProfile;
+const initials = [...rawProfile.name].filter((character) => character.trim());
+const firstLetter = escapeHtml(initials[0] || 'R');
+const lastLetter = escapeHtml(initials.at(-1) || 'X');
+const shortName = escapeHtml(initials.slice(0, -1).join('') || initials[0] || 'Reachable');
 
 const projectRows = projects.map((project, index) => {
   const employer = project.employer ? `<span class="employer-label"><strong>${project.employer}</strong><span>工作经历</span></span>` : '';
@@ -31,22 +46,30 @@ const categoryMarkup = categories.map((category) =>
   `<button type="button" class="category" data-category="${category.id}" aria-pressed="false"><span class="category-pill ${category.color}">${category.label}</span></button>`
 ).join(" ");
 
-const explorationCards = explorations.map((item, index) => `
+const explorationCards = explorations.map((item, index) => {
+  const cover = item.cover
+    ? `<img class="post-cover" src="${escapeHtml(item.cover)}" alt="" loading="lazy">`
+    : `<span class="post-cover sample-cover ${item.tone}"><small>${item.label}</small><strong>${item.title}</strong></span>`;
+  const media = item.url
+    ? `<a class="exploration-media" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${item.title}" style="aspect-ratio:3/4">${cover}</a>`
+    : `<div class="exploration-media" style="aspect-ratio:3/4">${cover}</div>`;
+  return `
   <li class="exploration-card ${item.kind}" data-index="${index}" data-category="${item.category}" style="--left:${item.left}%;--top:${item.top}px;--rotate:${item.rotate}deg;--z:${index + 1}">
-    <button type="button" class="exploration-media" data-detail="2" aria-label="查看${item.title}展示说明" style="aspect-ratio:3/4">
-      <span class="post-cover sample-cover ${item.tone}"><small>${item.label}</small><strong>${item.title}</strong></span>
-    </button>
-    <span class="pin sample-pin ${categories.find((category) => category.id === item.category).color}" aria-hidden="true"></span>
-  </li>`).join("");
+    ${media}
+    <span class="pin sample-pin ${item.color}" aria-hidden="true"></span>
+  </li>`;
+}).join('');
 
-const badgeFace = `<span class="badge-strap" aria-hidden="true"></span><span class="custom-badge-card"><span class="badge-photo identity-art" aria-hidden="true"></span><span class="badge-person"><b>R</b><b>X</b></span><span class="badge-role"><i>ReachableX</i><strong>AI Agent Portfolio</strong><small>Design preview</small></span></span>`;
+const portrait = profile.photo ? `<img class="badge-photo" alt="" src="${escapeHtml(profile.photo)}">` : '<span class="badge-photo identity-art" aria-hidden="true"></span>';
+const badgeFace = `<span class="badge-strap" aria-hidden="true"></span><span class="custom-badge-card">${portrait}<span class="badge-person"><b>${firstLetter}</b><b>${lastLetter}</b></span><span class="badge-role"><i>${profile.name}</i><strong>${profile.role}</strong><small>${profile.subtitle}</small></span></span>`;
+document.title = `${rawProfile.name} · ${rawProfile.title}`;
 document.querySelector('#app').innerHTML = `
   <a class="skip-link" href="#work">跳到经历与项目</a>
   <main>
-    <section class="hero" aria-label="Introduction">
-      <p class="hero-intro">智能体开发作品集<br>站点效果预览 <button type="button" class="more" data-open-about aria-haspopup="dialog">关于本站</button></p>
-      <p class="hero-education">ReachableX<br>AI Agent Portfolio</p>
-      <h1>Reachable<span>X</span></h1>
+    <section class="hero" id="home" aria-label="Introduction">
+      <p class="hero-intro">${profile.title}<br>${profile.subtitle} <button type="button" class="more" data-open-about aria-haspopup="dialog">关于本站</button></p>
+      <p class="hero-education">${profile.name}<br>${profile.role}</p>
+      <h1>${initials.length > 1 ? `${shortName}<span>${lastLetter}</span>` : profile.name}</h1>
       <div class="badge-stage">
         <div class="badge-rig" role="img" tabindex="0" aria-label="作品集胸卡，可拖动">
           <span class="badge-shadow" aria-hidden="true"></span>
@@ -57,25 +80,25 @@ document.querySelector('#app').innerHTML = `
         <div class="mobile-lanyard-visual" role="img" aria-label="作品集胸卡">${badgeFace}</div>
       </div>
       <div class="mobile-hero-copy">
-        <p class="lead">ReachableX · 智能体开发作品集</p>
-        <p class="meta">站点效果预览。 <button type="button" class="more" data-open-about aria-haspopup="dialog">关于本站</button></p>
+        <p class="lead">${profile.name} · ${profile.title}</p>
+        <p class="meta">${profile.subtitle} <button type="button" class="more" data-open-about aria-haspopup="dialog">关于本站</button></p>
       </div>
     </section>
 
     <section id="work" class="work" aria-label="Selected work">${projectRows}</section>
 
-    <section class="explorations" aria-labelledby="explorations-title">
+    <section class="explorations" id="works" aria-labelledby="explorations-title">
       <div class="explorations-head">
         <h2 id="explorations-title">作品墙</h2>
         <p>${categoryMarkup}</p>
       </div>
-      <ul class="explorations-board">${explorationCards}</ul>
+      <ul class="explorations-board${grid ? ' works-grid' : ''}">${explorationCards}</ul>
     </section>
   </main>
 
   <footer class="footer">
-    <h2>ReachableX</h2>
-    <p><a class="social" href="https://github.com/ReachableX"><span class="social-pill email">GitHub ↗</span></a></p>
+    <h2>${profile.name}</h2>
+    ${profile.github ? `<p><a class="social" href="${escapeHtml(profile.github)}"><span class="social-pill email">GitHub ↗</span></a></p>` : ''}
   </footer>
 
   <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
@@ -85,8 +108,10 @@ document.querySelector('#app').innerHTML = `
         <header><h2 id="about-title">About</h2><button type="button" class="about-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
       </div>
       <div class="about-body">
-        <div class="bio"><p>这是 ReachableX 的智能体开发作品集预览。</p><p>正式介绍、履历和作品会在确认后补充。</p></div>
-        <div class="headshot identity-art" role="img" aria-label="头像占位图"><span aria-hidden="true">RX</span></div>
+        <div class="bio">${profile.about.split(/\r?\n/).filter(Boolean).map((line) => `<p>${line}</p>`).join('')}</div>
+        ${profile.photo
+          ? `<div class="headshot"><img alt="${profile.name}" src="${escapeHtml(profile.photo)}"></div>`
+          : `<div class="headshot identity-art" role="img" aria-label="头像占位图"><span aria-hidden="true">${firstLetter}${lastLetter}</span></div>`}
       </div>
     </div>
   </dialog>
@@ -98,6 +123,7 @@ document.querySelector('#app').innerHTML = `
     </div>
   </dialog>
 `;
+}
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileQuery = window.matchMedia('(max-width: 700px)');
@@ -114,7 +140,7 @@ function setupBadge() {
     try {
       const { createBadgeScene } = await import('./badge-scene.js');
       if (disposed) return;
-      scene = await createBadgeScene(stage, { reducedMotion, mobileQuery });
+      scene = await createBadgeScene(stage, { reducedMotion, mobileQuery, profile: badgeProfile });
       if (disposed) scene.dispose();
     } catch (error) {
       console.error('Could not initialize the interactive badge:', error);
@@ -183,6 +209,7 @@ function setupProjects() {
     const dots = [...strip.nextElementSibling.children];
     strip.addEventListener('scroll', () => {
       const slide = strip.firstElementChild;
+      if (!slide) return;
       const index = Math.round(strip.scrollLeft / (slide.offsetWidth + 8));
       dots.forEach((dot, dotIndex) => dot.classList.toggle('on', dotIndex === index));
     }, { passive: true });
@@ -193,6 +220,7 @@ function setupExplorations() {
   const board = document.querySelector('.explorations-board');
   const cards = [...document.querySelectorAll('.exploration-card')];
   const buttons = [...document.querySelectorAll('.category')];
+  const grid = board.classList.contains('works-grid');
   let selected = null;
   let topZ = cards.length + 1;
 
@@ -204,6 +232,7 @@ function setupExplorations() {
       card.style.setProperty('--filter-x', '0px');
       card.style.setProperty('--filter-y', '0px');
       card.style.setProperty('--filter-scale', '1');
+      if (grid) return;
       if (category && matches && !mobileQuery.matches) {
         const peers = cards.filter((candidate) => candidate.dataset.category === category);
         const peerIndex = peers.indexOf(card);
@@ -258,7 +287,7 @@ function setupExplorations() {
 
     card.addEventListener('pointerdown', (event) => {
       moved = false;
-      if (mobileQuery.matches || event.button !== 0 || selected) return;
+      if (grid || mobileQuery.matches || event.button !== 0 || selected) return;
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: offsetX, startY: offsetY };
       card.style.zIndex = `${++topZ}`;
     });
@@ -321,7 +350,8 @@ function setupDetails() {
     title.textContent = project.employer || project.name;
     meta.textContent = project.employer ? `${project.name} · ${project.date}` : project.date;
     content.innerHTML = project.detail;
-    dialog.showModal();
+    if (editingPreview) dialog.setAttribute('open', '');
+    else dialog.showModal();
     document.documentElement.classList.add('modal-open');
     requestAnimationFrame(() => dialog.classList.add('shown'));
   }
@@ -350,7 +380,8 @@ function setupAbout() {
 
   function open() {
     if (dialog.open) return;
-    dialog.showModal();
+    if (editingPreview) dialog.setAttribute('open', '');
+    else dialog.showModal();
     document.documentElement.classList.add('modal-open');
     requestAnimationFrame(() => dialog.classList.add('shown'));
   }
@@ -401,9 +432,46 @@ function setupAbout() {
   dialog.querySelector('.about-close').addEventListener('pointerdown', (event) => event.stopPropagation());
 }
 
-setupBadge();
-setupMobileLanyard();
-setupProjects();
-setupExplorations();
-setupAbout();
-setupDetails();
+renderSite(initialContent);
+if (editingPreview) {
+  setupAbout();
+  setupDetails();
+  document.querySelector('#app').addEventListener('click', (event) => {
+    const work = event.target.closest('.exploration-card');
+    const project = event.target.closest('[data-detail]');
+    let panel;
+    let index;
+    if (work) {
+      event.preventDefault();
+      panel = 'works';
+      index = Number(work.dataset.index);
+    } else if (project) {
+      panel = 'projects';
+      index = Number(project.dataset.detail);
+    } else if (event.target.closest('[data-open-about], .about-body')) {
+      panel = 'about';
+    } else if (event.target.closest('.hero, .footer')) {
+      panel = 'profile';
+    }
+    if (panel) window.parent.postMessage({ type: 'portfolio-select', panel, index }, location.origin);
+  });
+  window.addEventListener('message', (event) => {
+    if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'portfolio-preview') return;
+    const scroll = window.scrollY;
+    const aboutOpen = document.querySelector('#about-dialog').open;
+    document.documentElement.classList.remove('modal-open');
+    renderSite(event.data.content);
+    setupAbout();
+    setupDetails();
+    window.scrollTo(0, scroll);
+    if (event.data.section === 'about' || (aboutOpen && !event.data.section)) document.querySelector('[data-open-about]').click();
+    if (event.data.section) document.getElementById(event.data.section)?.scrollIntoView({ block: 'start' });
+  });
+} else {
+  setupBadge();
+  setupMobileLanyard();
+  setupProjects();
+  setupExplorations();
+  setupAbout();
+  setupDetails();
+}
