@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>编辑作品集 · ReachableX</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="branding">
+        <a href="/" target="_blank" rel="noopener">ReachableX ↗</a>
+        <h1>编辑作品集</h1>
+      </div>
+      <div class="actions">
+        <span id="draft-status" role="status"></span>
+        <button id="publish" type="button" class="primary">发布到网站</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="controls" aria-label="内容编辑">
+        <nav class="tabs" aria-label="内容模块">
+          <button type="button" data-panel="profile" aria-pressed="true">首页</button>
+          <button type="button" data-panel="about" aria-pressed="false">关于我</button>
+          <button type="button" data-panel="projects" aria-pressed="false">经历</button>
+          <button type="button" data-panel="works" aria-pressed="false">作品墙</button>
+        </nav>
+        <form id="fields" autocomplete="off"></form>
+        <button id="reset" type="button" class="quiet">重新载入仓库版本</button>
+      </aside>
+      <section class="preview" aria-label="即时预览">
+        <div class="preview-bar">
+          <span>即时预览</span>
+          <button id="viewport" type="button" aria-pressed="false">手机尺寸</button>
+        </div>
+        <iframe id="preview" src="/?editing=1" title="作品集即时预览"></iframe>
+      </section>
+    </main>
+    <dialog id="publish-dialog">
+      <form id="publish-form" autocomplete="off">
+        <h2>发布作品集</h2>
+        <p>发布会把当前内容提交到公开仓库，并启动 GitHub Pages 部署。</p>
+        <label for="github-token">GitHub 细粒度令牌</label>
+        <input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <p class="help">令牌仅在当前标签页内使用。刷新页面后，需要重新输入才可发布。</p>
+        <details>
+          <summary>首次发布怎么授权</summary>
+          <ol>
+            <li>在 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 创建细粒度令牌 ↗</a>。</li>
+            <li>所有者选 ReachableX，仓库范围只选 ReachableX.github.io。</li>
+            <li>在仓库权限下，将 <b>Contents</b> 设为 <b>Read and write</b>，生成后粘贴到上方。</li>
+          </ol>
+        </details>
+        <p id="publish-status" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="close" type="button">关闭</button>
+          <button id="publish-submit" type="submit" class="primary">确认发布</button>
+        </div>
+        <a href="https://github.com/ReachableX/ReachableX.github.io/actions" target="_blank" rel="noopener noreferrer">查看部署进度 ↗</a>
+      </form>
+    </dialog>
+    <script type="module" src="/edit/editor.js"></script>
+  </body>
+</html>
