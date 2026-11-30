@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { safeUrl } from './site-data.js';
 
 // A rigid card suspended from two segmented straps. All measurements are in scene units.
 const WIDTH = 2.72;
@@ -32,7 +33,7 @@ function extrude(shape, depth, bevel = 0.012) {
   return geometry;
 }
 
-function artworkTexture(renderer) {
+async function artworkTexture(renderer, profile) {
   const canvas = document.createElement('canvas');
   canvas.width = 900;
   canvas.height = 1320;
@@ -42,9 +43,10 @@ function artworkTexture(renderer) {
   ctx.textBaseline = 'top';
   ctx.fillStyle = '#080808';
   ctx.font = '154px Georgia, serif';
-  ctx.fillText('R', 62, 72);
+  const initials = [...profile.name].filter((character) => character.trim());
+  ctx.fillText(initials[0] || 'R', 62, 72);
   ctx.fillStyle = '#1400ff';
-  ctx.fillText('X', 62, 184);
+  ctx.fillText(initials.at(-1) || 'X', 62, 184);
   ctx.fillStyle = '#182540';
   ctx.fillRect(564, 92, 274, 411);
   ctx.strokeStyle = '#a9c9ff';
@@ -54,17 +56,32 @@ function artworkTexture(renderer) {
     ctx.ellipse(701, 297, radius, radius * 1.5, -0.55, 0, Math.PI * 2);
     ctx.stroke();
   }
+  const photo = safeUrl(profile.photo, true);
+  if (photo) {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.src = photo;
+    try {
+      await image.decode();
+      const factor = Math.max(274 / image.width, 411 / image.height);
+      const cropWidth = 274 / factor;
+      const cropHeight = 411 / factor;
+      ctx.drawImage(image, (image.width - cropWidth) / 2, (image.height - cropHeight) / 2, cropWidth, cropHeight, 564, 92, 274, 411);
+    } catch {
+      // Keep the built-in illustration when the image host disallows canvas use.
+    }
+  }
   ctx.fillStyle = '#080808';
   ctx.font = 'italic 34px Georgia, serif';
-  ctx.fillText('ReachableX', 62, 1110);
+  ctx.fillText(profile.name, 62, 1110, 776);
   ctx.font = '27px Georgia, serif';
-  ctx.fillText('AI Agent Portfolio', 62, 1164);
+  ctx.fillText(profile.role, 62, 1164, 776);
   ctx.beginPath();
   ctx.roundRect(62, 1210, 332, 48, 24);
   ctx.fill();
   ctx.fillStyle = '#fff';
   ctx.font = '22px Georgia, serif';
-  ctx.fillText('Design preview', 81, 1223);
+  ctx.fillText(profile.subtitle, 81, 1223, 294);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -218,13 +235,13 @@ function makeRibbon(material) {
   }};
 }
 
-export async function createBadgeScene(stage, {reducedMotion, mobileQuery}) {
+export async function createBadgeScene(stage, {reducedMotion, mobileQuery, profile}) {
   await RAPIER.init();
   const canvas = document.createElement('canvas');
   canvas.className = 'badge-canvas';
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'ReachableX 3D badge. Drag the card and release to swing it, or use the arrow keys.');
+  canvas.setAttribute('aria-label', `${profile.name} 的 3D 胸卡。可以拖动，也可以用方向键控制。`);
   const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setClearColor(0xffffff, 0);
@@ -262,7 +279,7 @@ export async function createBadgeScene(stage, {reducedMotion, mobileQuery}) {
   scene.add(shadow);
   let texture;
   try {
-    texture = await artworkTexture(renderer);
+    texture = await artworkTexture(renderer, profile);
   } catch(error) {
     shadow.geometry.dispose();
     shadow.material.dispose();
