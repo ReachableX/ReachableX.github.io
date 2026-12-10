@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><title>TestAgent · 智能测试与数据质量保障 | V2 工程升级设计</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;color:#17262c;background:#f6f8f7;font:15px/1.78 "Inter","Microsoft YaHei","PingFang SC",sans-serif;--accent:#086f67;--pale:#e5f4ee;--line:#cfdfda;--ink:#123b38;--hero:#123c39}.blue{--accent:#235ba5;--pale:#eaf1fb;--line:#d1dfed;--ink:#1b3658;--hero:#152f51}.plum{--accent:#79467b;--pale:#f4edf6;--line:#e1d5e3;--ink:#49304f;--hero:#412b48}h1,h2,h3,h4,p,ul,ol,figure{margin:0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57f1c;outline-offset:3px}.topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.bar{max-width:1500px;margin:auto;display:flex;align-items:center;gap:28px;min-height:58px;padding:0 4vw}.brand{font-weight:750;white-space:nowrap;letter-spacing:.05em}.brand i{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border-radius:4px;background:var(--accent);box-shadow:inset -6px -6px #fff4}.projectnav{display:flex;align-items:stretch;gap:22px}.projectnav a{font-size:13px;text-decoration:none;color:#486065;padding:17px 0 14px;white-space:nowrap;border-bottom:3px solid transparent}.projectnav a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:bold}.bar .print{margin-left:auto;color:#425559;background:none;border:1px solid var(--line);border-radius:5px;padding:3px 13px}.layout{display:grid;grid-template-columns:200px minmax(0,1080px);align-items:start;justify-content:center;gap:35px;padding:32px 3.5vw 65px}.toc{position:sticky;top:82px;max-height:calc(100vh - 98px);overflow:auto;padding:8px 10px 12px 0}.toc a{display:block;padding:6px 9px;font-size:13px;color:#506160;text-decoration:none;border-left:2px solid #dce5e3}.toc a:hover,.toc a.active{background:var(--pale);border-color:var(--accent);color:var(--ink)}.toc summary{list-style:none;cursor:pointer;font-size:13px;font-weight:750;margin:0 0 10px 10px;color:var(--ink)}main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--hero);padding:32px 36px 29px;border-radius:12px 12px 0 0;color:#fff}.hero:after{content:"";position:absolute;inset:0 0 0 auto;width:27%;pointer-events:none;background-image:radial-gradient(circle,#fff3 1px,transparent 1px);background-size:13px 13px;mask-image:linear-gradient(90deg,transparent,#000)}.meta{font:12px/1.5 "IBM Plex Mono",Consolas,monospace;letter-spacing:.07em;color:#dbece8}.hero h1{position:relative;z-index:1;font-size:clamp(26px,3.3vw,42px);line-height:1.24;letter-spacing:-.03em;margin:12px 0}.hero p{max-width:780px;color:#e1ebe6;position:relative;z-index:1}.stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.stack span{font:12px/1.6 Consolas,"Microsoft YaHei",sans-serif;padding:2px 8px;border:1px solid #ffffff42;border-radius:4px;color:#fff}.stats{background:white;border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:repeat(3,1fr);padding:16px 8px;border-radius:0 0 12px 12px}.stat{padding:0 18px;border-left:1px solid var(--line)}.stat:first-child{border:0}.stat b{font-weight:700;font-size:24px;color:var(--ink);line-height:1.35}.stat span,.stat small{display:block}.stat span{font-weight:650}.stat small{font-size:12px;color:#56686a}.sheet,main>section{background:white;border:1px solid #dce4e1;margin:18px 0;padding:26px 32px;border-radius:10px}.sheet h2,section h2{font-size:23px;line-height:1.45;color:var(--ink);padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:15px;letter-spacing:-.02em}section h3{font-size:17px;color:var(--ink);margin:20px 0 7px}section h4{font-size:15px;color:var(--ink);margin:12px 0 4px}p+p,ul+p,table+p,ol+p,div+p{margin-top:10px}section ul,section ol{padding-left:24px;margin:10px 0}section li+li{margin-top:5px}.tabs,.case-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tabs button,.case-buttons button,.zoom{border:1px solid var(--line);border-radius:6px;background:white;padding:4px 12px;color:var(--ink);font-size:13px}.tabs button[aria-pressed=true],.case-buttons button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.diagram-scroll,.tablewrap{overflow:auto;max-width:100%}.diagram-scroll{border:1px solid var(--line);border-radius:8px;background:#fafcfb}.diagram-scroll svg{display:block;width:100%;min-width:610px;height:auto}.figure-panel figcaption{font-size:13px;color:#526863;margin-top:9px}.zoom{float:right}.caseview,.callout,blockquote{padding:15px 18px;border-left:3px solid var(--accent);background:var(--pale);margin:18px 0}.caseview p{margin:5px 0}.caseview b{color:var(--ink);margin-right:10px}blockquote{margin-left:0;margin-right:0}table{border-collapse:collapse;width:100%;margin:13px 0;font-size:14px;line-height:1.65}td,th{padding:9px 11px;border:1px solid #dce5e2;text-align:left;vertical-align:top}th{background:var(--pale);color:var(--ink)}tr:nth-child(even) td{background:#f9fbfa}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}.lane{border:1px solid var(--line);border-radius:7px;background:#f8fbfa;padding:12px}.lane h4{margin:0;color:var(--accent)}.lane ol{padding-left:19px;font-size:14px}.lane li::marker{color:var(--accent)}.callout p{margin:4px 0}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.9em;background:#edf2f0;color:#304a46;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow:auto;background:#182c30;color:#e4f2ee;border-radius:6px;padding:14px}pre code{background:none;color:inherit}.links a{display:inline-block;margin-right:14px}.foot{font-size:12px;color:#657574;margin-top:12px}.large .diagram-scroll svg{min-width:1020px}.toc details[open]>summary{margin-bottom:8px}section details{margin:9px 0;border-bottom:1px solid var(--line);padding:6px 0}section summary{cursor:pointer;color:var(--ink);font-weight:650}.mobile-only{display:none}[hidden]{display:none!important}.skip{position:absolute;left:-200vw}.skip:focus{position:fixed;left:0;z-index:10;background:white}.source-note{font-size:13px}
+@media(min-width:1500px){.layout{gap:45px}}
+@media(max-width:890px){.layout{display:block;padding:16px 3vw 32px}.toc{position:static;max-height:200px;margin-bottom:10px;padding:4px;background:white}.toc nav{display:grid;grid-template-columns:1fr 1fr}.bar{gap:17px}.projectnav{gap:13px}.hero{padding:24px}.sheet,main>section{padding:20px}.toc summary:after{content:" ▾"}}
+@media(max-width:590px){html{scroll-padding-top:100px}.bar{flex-wrap:wrap;gap:0;padding:7px 13px 0}.brand{font-size:13px}.bar .print{order:1;font-size:12px}.projectnav{order:2;width:100%;justify-content:space-between}.projectnav a{font-size:12px;padding:7px 0 5px}.hero{padding:19px}.hero p{font-size:14px}.layout{padding:10px}.stat{padding:0 8px}.stat b{font-size:19px}.stat small{font-size:11px}.stat span{font-size:12px}.sheet,main>section{padding:16px}.sheet h2,section h2{font-size:20px}.tablewrap table{min-width:565px}.tabs button{padding:4px 9px}.toc nav{grid-template-columns:1fr}.meta{font-size:11px}body{font-size:14px}}
+@media print{.topbar,.toc,.tabs,.case-buttons,.zoom,.skip{display:none!important}.layout{display:block;padding:0}.hero{padding:12px 0;background:white;color:#17262c}.hero p,.hero .meta,.hero .stack span{color:#283d3a}.sheet,main>section{border:0;padding:10px 0;margin:0}.figure-panel[hidden],.caseview[hidden]{display:block!important}.figure-panel{break-inside:avoid;margin:10px 0}.diagram-scroll,.tablewrap{overflow:visible}.diagram-scroll svg{min-width:0;width:100%}.tablewrap table{min-width:0}section h2,section h3{break-after:avoid}.hero:after{display:none}.stats{border:1px solid #ddd}.flow{display:block}.lane{break-inside:avoid;margin:6px 0}tr{break-inside:avoid}@page{margin:14mm}}
+.figure-panel>.diagram-scroll{clear:both}.diagram-scroll:focus-visible{outline-offset:2px}
+
+svg{font-family:"Microsoft YaHei","PingFang SC",sans-serif}.map-node{cursor:pointer}.map-node:focus{outline:none}.map-node:focus rect,.map-node:hover rect,.map-node[aria-pressed=true] rect{stroke-width:3;stroke-opacity:1}.node-reading{font-size:13px;color:var(--ink);margin:9px 0 7px;line-height:1.6}.figure-panel{display:flow-root}.figure-panel .zoom{margin:0 0 6px 9px}.gallery .diagram-scroll{margin:8px 0}.gallery .diagram-scroll svg{max-height:560px}.gallery p{color:#4c6365;font-size:14px}.section-note{font-size:14px;color:#516668}.references li{overflow-wrap:anywhere}dt{color:var(--ink);font-weight:700;margin-top:10px}dd{margin:3px 0 10px 0}.toc nav{padding-bottom:4px}.stats small{color:#4d5e5e}.diagram-scroll:focus{outline:2px solid var(--accent)}.viewname{font-size:15px!important;margin-top:3px!important}.caseview h3{margin:0 0 8px}main details p{margin:8px 0}.node-reading,.gallery p{overflow-wrap:anywhere}@media print{.diagram-scroll{border-color:#ccd5d4}.gallery .diagram-scroll svg{max-height:160mm}.figure-panel{break-inside:auto}.diagram-scroll{break-inside:avoid}.node-reading{display:none}section details{break-inside:avoid}}
+</style><style>
+.v2{border-color:var(--line);border-radius:12px!important}.v2 .kicker{color:var(--accent);font:700 11px/1.4 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:.12em;margin-bottom:8px}.v2 h3{margin-top:24px}.v2 table{table-layout:auto;overflow-wrap:anywhere}.v2 table th{white-space:normal}.v2 pre{font-size:12px;line-height:1.7}.v2 p{overflow-wrap:anywhere}.v2 ol,.v2 ul{margin:12px 0}.v2-diagram{padding:18px;border:1px solid var(--line);background:#f8fbfa;border-radius:10px;margin:16px 0}.layer{padding:12px;background:white;border:1px solid var(--line);border-radius:8px}.layer strong{display:block;font-size:13px;color:var(--accent);margin:0 0 8px}.layer-nodes{display:flex;gap:7px;flex-wrap:wrap}.layer-nodes span{padding:5px 9px;border-radius:5px;background:var(--pale);color:var(--ink);font-size:13px}.down{text-align:center;color:var(--accent);font-size:20px;line-height:1.3}.v2-banner{background:white;border:1px solid var(--line);border-radius:9px;padding:15px 20px;margin:15px 0;color:var(--ink)}.v2-banner strong{color:var(--accent)}.v2-banner p{font-size:14px;margin:6px 0}.demo{border:1px solid var(--line);background:#f8fbfa;border-radius:8px;padding:16px;margin:15px 0}.demo h3{margin-top:0}.demo label{display:block;font-size:13px;margin:8px 0}.demo select,.demo input{font:inherit;border:1px solid var(--line);padding:5px 9px;border-radius:5px;background:white;color:var(--ink);max-width:100%}.run-demo{background:var(--ink);color:#fff;padding:6px 16px;border:0;border-radius:5px;margin:8px 0}.demo pre{white-space:pre-wrap}.toc .v2-nav{font-weight:650;color:var(--ink)}.toc .nav-sep{display:block;padding:12px 9px 5px;font-size:11px;color:#6e7f7b;text-transform:uppercase;letter-spacing:.08em}.appendix-title{padding:16px 20px;border-top:2px solid var(--accent);margin-top:24px;color:var(--ink);background:var(--pale);border-radius:7px}.appendix-title p{font-size:13px}.source-unavailable{font-size:13px;color:#596c68}.v2 table{display:block;overflow-x:auto}.v2 table tbody{display:table-row-group}@media print{.v2 .demo .run-demo,.v2 .demo label{display:none}.v2-diagram{break-inside:avoid}.v2 table{display:table}.v2 .demo{break-inside:avoid}}</style><style>.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toolbar input,.toolbar button{font:inherit;border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:white;color:var(--ink)}.toolbar input{min-width:210px;flex:1}.qa{padding:12px!important;border:1px solid var(--line)!important;border-radius:8px}.qa summary{line-height:1.6}@media print{.toolbar{display:none}}</style><style>table{max-width:100%}pre{overflow-x:auto}img,svg{max-width:100%}@media(max-width:700px){body{overflow-wrap:anywhere}main{min-width:0}table{display:block;overflow-x:auto}}</style></head>
+<body class="blue"><a class="skip" href="#content">跳到正文</a><header class="topbar"><div class="bar"><span class="brand"><i aria-hidden="true"></i>核心项目 · V2</span><nav aria-label="三个项目" class="projectnav"><a href="index.html">总览</a><a href="06-interview.html">通用题库</a><a href="07-metrics.html">指标</a><a href="03-RiskAgent.html">RiskAgent · 数据分析</a><a aria-current="page" href="04-TestAgent.html">TestAgent · 智能验收</a><a href="05-TextEngine.html">TextEngine · 文本与特征</a></nav><button class="print" type="button">打印</button></div></header>
+<div class="layout"><details class="toc" open=""><summary>本页目录</summary><nav aria-label="本页目录"><a href="#interview-start">口述速记</a><a href="#sample-trace">请求与证据模拟</a><a href="#full-qa">专项题库（36题）</a><span class="nav-sep">V2 工程升级</span><a class="v2-nav" href="#v2-summary">项目定位与简历表达</a><a class="v2-nav" href="#v2-arch">目标架构：Agent 自主诊断，而非给脚本套模型</a><a class="v2-nav" href="#v2-state">状态机、接口、工具注册及事件契约</a><a class="v2-nav" href="#v2-diagnose">动态规划与根因定位：从异常走到最小对照</a><a class="v2-nav" href="#v2-proof">局部缺陷修复与验证台</a><a class="v2-nav" href="#v2-bench">生产可靠性、性能及发布验收</a><a class="v2-nav" href="#v2-simulated-metrics">模拟性能报告（非实测）</a><a class="v2-nav" href="#v2-interview">实施路线与面试答辩</a><span class="nav-sep">原项目证据附录</span><a href="#project-map">架构与执行路径</a><a href="#casebook">样例与证据</a><a href="#app-story">验的是什么：一次申请能否产生可用的风控记录</a><a href="#app-resume">简历描述与个人职责</a><a href="#app-architecture">系统架构：谁选工具，谁能决定通过</a><a href="#app-contract">工具契约与验收判据</a><a href="#app-workflow">一条失败路径：从测试动作到可复现证据</a><a href="#app-results">验收结果：完整批次与单故障对照</a><a href="#app-production">生产接入：用什么条件决定放量</a><a href="#app-interview">面试走读与追问</a><a href="#sources">模板对照与复核材料</a></nav></details><main id="content"><header class="hero"><div class="meta">V2 / AUTONOMOUS QA　·　原项目 2025.08—2026.02</div><h1>TestAgent · 智能测试与数据质量保障</h1><p>以 App SDK 版本验收为场景，扩展有界自主诊断、真机工具执行、数据契约和 CI 质量闸门。</p><div class="stack"><span>Qwen2.5</span><span>Ollama</span><span>JSON Schema</span><span>Python</span></div></header><div class="stats"><div class="stat"><b>4 项</b><span>契约必检工具</span><small>结构 · 时间 · 关联 · 分布</small></div><div class="stat"><b>7 类</b><span>候选批次异常</span><small>20 条合成事件</small></div><div class="stat"><b>0 项</b><span>修复批次异常</span><small>按同一契约复测</small></div></div><div class="v2-banner"><strong>阅读说明：原有证据 + 目标架构</strong><p>前半部分为 V2 新增工程方案、建议指标与面试路径；后半部分完整保留原始项目走读和实验记录。新增技术、目标指标和上线能力均未声称完成。浏览器验证台可离线运行局部逻辑，不能替代真实后端、模型或生产压测。</p></div><section id="interview-start" class="v2"><div class="kicker">求职复习入口 · 2026.12.08</div><h2>先讲清项目，再深入技术细节</h2><p><strong>30秒：</strong>App SDK发版后的数据验收Agent，模型提计划，确定性执行器完成四类必检并独立判定，重点解决总数相同仍可能漏报的问题。</p><p><strong>90秒：</strong>用20个预期请求与20条实际事件开场：缺一条、重复一条，总数没变。说明独立请求清单、Schema和四类检查，模型不能绕过mandatory。用同一候选批次4→7类异常与修复批次说明回归，最后解释FDE的需求转译与验收边界。</p><p><strong>5分钟结构：</strong>0–40秒讲跨团队验收需求；40–100秒讲契约、独立预期；100–165秒走读7类异常；165–225秒讲模型规划与确定性闸门；225–270秒讲补测、UAT与CI设计；270–300秒讲真机和生产接入边界。</p><p><a href="#full-qa">进入专项题库（36题）</a> · <a href="#v2-simulated-metrics">模拟性能指标</a> · <a href="#project-map">原始架构图</a></p><p class="foot">原始V2详解完整保留；目标架构、演练数据与已有材料记录分开。面试时按实际参与范围调整第一人称。</p></section><section class="v2" id="v2-summary"><div class="kicker">V2 / 工程设计与验收</div><h2>项目定位与简历表达</h2><p><strong>TestAgent · 智能测试与数据质量保障 Agent</strong>（App SDK 版本验收场景）</p>
+<p><strong>原项目时间：</strong> 2025.08—2026.02；V2 为后续升级设计。<br/>
+<strong>原型技术：</strong> Python、Qwen2.5-7B、Ollama、JSON Schema、版本化数据契约。<br/>
+<strong>目标技术：</strong> LangGraph/有界 ReAct、MCP、Appium/RPA、FastAPI、PostgreSQL、Redis、Git/CI、飞书、Langfuse。</p>
+<p><strong>项目描述（当前可用）：</strong> 面向海外信贷 App 发版，构建受约束的智能数据验收原型，基于模型规划与确定性契约检查，独立对账业务提交与 SDK 上报，识别传统总量比对遗漏的请求错配、时点错误和字段缺失，设计真机补测与修复回归流程。</p>
+<table>
+<thead>
+<tr>
+<th>核心职责</th>
+<th>简历可用表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型规划</td>
+<td>通过 JSON Schema 约束工具选择，由执行器合并版本契约必检项，避免 LLM 漏选导致误放行。</td>
+</tr>
+<tr>
+<td>逐笔证据</td>
+<td>以独立业务请求清单核验事件关联，保留原始重复记录、缺失键和错误样本。</td>
+</tr>
+<tr>
+<td>语义契约</td>
+<td>将秒/毫秒错位、SDK 哨兵值及版本混报纳入类型之外的业务校验。</td>
+</tr>
+<tr>
+<td>故障评测</td>
+<td>设计单故障注入和消融，比较模型计划与完整契约的检出能力；设计对照补测与复测闭环。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>已有证据：</strong> 三批各 20 条合成事件；同一候选批次检出 4→7 类（不是准确率提升 75%），两类单故障从误放行到阻断，修复批次 0 类异常。原始 HTML 明确真机、飞书和自主补测属于接入设计，不能宣称已上线。</p>
+</section><section class="v2" id="v2-arch"><div class="kicker">V2 / 工程设计与验收</div><h2>目标架构：Agent 自主诊断，而非给脚本套模型</h2><div aria-label="目标架构分层图" class="v2-diagram" role="img"><div class="layer"><strong>触发与冻结</strong><div class="layer-nodes"><span>Git / CI / 需求单</span><span>构建号 / SDK / 契约</span><span>基线 / 测试账号</span></div></div><div class="down">↓</div><div class="layer"><strong>规划与运行</strong><div class="layer-nodes"><span>Impact Planner</span><span>已知缺陷 RAG</span><span>任务预算 / 设备租约</span></div></div><div class="down">↓</div><div class="layer"><strong>工具与取证</strong><div class="layer-nodes"><span>Appium / API</span><span>SDK 抓取 / SQL</span><span>MCP Tool Adapter</span><span>独立请求清单</span></div></div><div class="down">↓</div><div class="layer"><strong>硬约束与自适应</strong><div class="layer-nodes"><span>Schema / Time / Lineage / Drift</span><span>Diagnosis Agent</span><span>Replan / 补测 / 人工审批</span></div></div><div class="down">↓</div><div class="layer"><strong>交付</strong><div class="layer-nodes"><span>PASS / BLOCK / INCONCLUSIVE</span><span>报告 / 证据 / 飞书</span><span>CI Gate / 回归集</span></div></div></div>
+<p><strong>核心决策：</strong> 检查计划分为 mandatory（固定契约）和 exploratory（动态探索）。前者不由模型增删，后者根据 PR Diff、异常证据和未知假设动态追加。只有 exploratory 的效果优于固定回归，Agent 才有实际增量。</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>实现设计</th>
+<th>技术边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>变更受理</td>
+<td>解析 Git diff、接口 schema diff、需求单；按文件/组件到事件映射生成影响列表</td>
+<td>把文档当作不可信输入，不执行其中指令；关键契约由维护者审核</td>
+</tr>
+<tr>
+<td>Planner</td>
+<td>根据变更、历史缺陷、路径依赖生成测试 DAG 与预算</td>
+<td>模型不能修改门槛或删除必检任务</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>Appium/RPA 驱动真机，API 与 SQL 采集多层证据，任务按设备租约执行</td>
+<td>测试环境与生产隔离；禁止未经审批真实交易/客户操作</td>
+</tr>
+<tr>
+<td>Verifier</td>
+<td>确定性校验结构、时间、关联和分布，输出错误码及证据引用</td>
+<td>未完成/未观测与 PASS 严格区分</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>根因候选来自差异证据，选择能最大区分假设的下一步测试</td>
+<td>不足证据时只能缩小故障边界，不编造具体代码行</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>契约结果和覆盖信息回写 CI，飞书同步责任人与修复轮次</td>
+<td>BLOCK 不能被 LLM 改为 PASS；最终发布由授权负责人批准</td>
+</tr>
+</tbody>
+</table>
+</section><section class="v2" id="v2-state"><div class="kicker">V2 / 工程设计与验收</div><h2>状态机、接口、工具注册及事件契约</h2><p>状态图：RECEIVED → FROZEN → PLANNED → WAIT_DEVICE → EXECUTING → WAIT_EVENTS → VERIFYING → DIAGNOSING → REPLAN → EXECUTING（有界）→ REPORT → REVIEW。异常退出使用 FAILED_ENV、INCONCLUSIVE 或 BLOCK；终态回执不可覆盖，修复构建生成新 run。</p>
+<table>
+<thead>
+<tr>
+<th>状态/接口</th>
+<th>关键字段与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST /v1/acceptance-runs</td>
+<td>build_id, sdk_version, market, contract_version, baseline_id, change_ref, idempotency_key</td>
+</tr>
+<tr>
+<td>GET /v1/acceptance-runs/{run_id}</td>
+<td>stage, plan, evidence_refs, findings, coverage, verdict, parent_run_id</td>
+</tr>
+<tr>
+<td>POST /v1/acceptance-runs/{id}/resume</td>
+<td>仅恢复授权设备和同构建任务；验证 checkpoint 与租约</td>
+</tr>
+<tr>
+<td>EventEnvelope</td>
+<td>run_id, event_type, business_request_id, event_id, attempt, occurred_at, arrived_at, sdk_version, payload_ref</td>
+</tr>
+<tr>
+<td>Finding</td>
+<td>code, severity, rule_id, expected, actual, evidence_refs, reproducibility, root_cause_status</td>
+</tr>
+<tr>
+<td>TestAction</td>
+<td>tool, args, timeout_ms, side_effect_class, idempotency_key, expected_evidence</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MCP / 本地工具适配（设计）</th>
+<th>用途</th>
+<th>风险控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>git.diff / schema.diff</td>
+<td>获取改动与受影响字段</td>
+<td>只读、仓库白名单</td>
+</tr>
+<tr>
+<td>test.install / test.run_path</td>
+<td>安装构建，执行参数化路径</td>
+<td>仅测试设备租约，账号隔离</td>
+</tr>
+<tr>
+<td>api.get_submission</td>
+<td>独立获取业务成功响应</td>
+<td>预期清单不能从 SDK 自身生成</td>
+</tr>
+<tr>
+<td>sdk.read_events / db.read_rows</td>
+<td>获取各阶段事件</td>
+<td>轮次、类型、环境过滤，脱敏</td>
+</tr>
+<tr>
+<td>contract.verify</td>
+<td>执行全量必检规则</td>
+<td>无模型修改规则权限</td>
+</tr>
+<tr>
+<td>issue.create / feishu.sync</td>
+<td>同步异常、关联回执</td>
+<td>授权、幂等、失败异步补偿</td>
+</tr>
+</tbody>
+</table>
+<h3>数据关联语义</h3>
+<p>一对一事件先按 run、event_type、环境过滤，再比较预期集合 E、实际集合 A 以及每个业务 ID 的次数。新增 A−E 反向差检查；合法重传由 event_id、attempt 与业务契约判定，不可粗暴全部去重。多事件路径以 (request_id,event_type,sequence) 或契约定义的基数检查。异步窗口未关或环境失败均为 INCONCLUSIVE，不报告确定漏报；合法迟到按事件水位线再判。批次空且预期非空不能 PASS。</p>
+</section><section class="v2" id="v2-diagnose"><div class="kicker">V2 / 工程设计与验收</div><h2>动态规划与根因定位：从异常走到最小对照</h2><p><strong>示例：</strong> 新版新增草稿恢复；恢复后渠道字段为空，正常直接提交仍有值。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>新证据</th>
+<th>下一步决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 新版恢复提交</td>
+<td>独立提交成功、窗口结束、SDK 缺渠道</td>
+<td>排除页面未成功，生成版本/路径/映射假设</td>
+</tr>
+<tr>
+<td>2 新版直接提交</td>
+<td>若字段正常</td>
+<td>缩小到恢复路径，测试旧版恢复</td>
+</tr>
+<tr>
+<td>3 旧版恢复提交</td>
+<td>若字段正常</td>
+<td>支持“新构建×恢复路径”交互异常，尚非具体根因</td>
+</tr>
+<tr>
+<td>4 分层取证</td>
+<td>客户端提交字段正常，SDK 缺失</td>
+<td>定位到客户端组包至 SDK 观测之间；若 SDK 正常、入库缺失则检查采集映射</td>
+</tr>
+<tr>
+<td>5 修复复测</td>
+<td>新构建重跑失败路径和必检集</td>
+<td>回执关联 parent_run_id；保留原始证据与修复差异</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Replan 策略：</strong> Planner 维护尚未排除的候选原因，对每个候选补测记录它能区分的假设集合、预计时间和副作用。优先单位设备时间内可区分更多假设的动作；每轮检查新证据是否增加，连续无新证据或达到预算（初始最多 3 轮）停止。模型提议必须经工具白名单与测试环境校验。若已知固定规则足以判定，不启动模型。</p>
+<h3>对照评测</h3>
+<ul>
+<li>A：固定必检脚本；B：LLM 单次计划（必检保留）；C：规划 + 诊断 + 有界补测。三组使用相同真实或合成变更单、设备预算与契约。</li>
+<li>留出按缺陷家族/版本划分，避免同类模板泄漏。给每个案例标注已知故障、期望检查及可证实根因；设计新缺陷、合法重传、超窗迟到、环境失败、提示注入。</li>
+<li>统计 C 相对 A/B 增加的有效测试路径、真实缺陷检出数、误阻断数、无效补测数、定位耗时和模型费用。若 C 的边际效果不足，退回 B 或 A，不强行引入 Agent。</li>
+</ul>
+</section><section class="v2" id="v2-proof"><div class="kicker">V2 / 工程设计与验收</div><h2>局部缺陷修复与验证台</h2><div class="demo"><h3>可操作的浏览器验证台</h3><p>修补原始关联检查漏掉“预期外 ID”的盲区；比较旧逻辑与改进逻辑。以下为新写的局部演示，不是原 audit.py 的修改。</p><label>选择事件情形 <select id="app-case"><option value="clean">正常一对一</option><option value="swap">缺失 + 重复（总量一致）</option><option value="extra">预期外 ID</option><option value="seconds">秒级时间戳</option><option value="pending">上报窗口未结束</option></select></label><button class="run-demo" onclick="runV2()" type="button">运行对照</button><pre aria-live="polite" id="v2-output">选择条件后运行。结果来自本页 JavaScript，不调用模型或生产系统。</pre><p class="foot">仅验证局部确定性逻辑；不能外推整个 Agent 的正确率或线上性能。</p></div><script>function appCalc(mode){let expected=['r1','r2','r3'],actual=['r1','r2','r3'];let seconds=false,pending=false;if(mode==='swap')actual=['r1','r1','r3'];if(mode==='extra')actual.push('r4');if(mode==='seconds')seconds=true;if(mode==='pending'){actual.pop();pending=true}const count={};for(const id of actual)count[id]=(count[id]||0)+1;const missing=expected.filter(x=>!count[x]),duplicates=Object.keys(count).filter(x=>count[x]>1),extra=Object.keys(count).filter(x=>!expected.includes(x));return {expected:expected.length,actual:actual.length,missing,duplicates,extra,seconds,pending,old:missing.length||duplicates.length||seconds?'BLOCK':'PASS',new:pending?'INCONCLUSIVE':missing.length||duplicates.length||extra.length||seconds?'BLOCK':'PASS'}}function runV2(){document.getElementById('v2-output').textContent=JSON.stringify(appCalc(document.getElementById('app-case').value),null,2)}</script>
+<p>原始实验中 20 个预期请求对 20 条实际上报，test-04 重复与 test-03 缺失互相抵消；完整契约能够发现。原始页面还报告：干净批次追加陌生 ID 仍 PASS。上面的独立演示实现反向集合差，并区分未闭合窗口。需要把同样的测试迁移到真实 audit.py 并增加多事件/合法重传语义，才算实际原型修复完成。</p>
+<p><strong>四个验收层次：</strong> 工具单元（类型、时间、重复、未知 ID）→ 合同集成（SDK 多事件基数、轮次和环境隔离）→ Agent 对照（动态补测与模型故障）→ 真机/CI（独立提交、可复现证据、发布权限）。</p>
+</section><section class="v2" id="v2-bench"><div class="kicker">V2 / 工程设计与验收</div><h2>生产可靠性、性能及发布验收</h2><p>以下均是建议测试规格，非已获得的线上结果。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计算与建议验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺陷检出率</td>
+<td>已知故障实例被检出的比例，按缺陷家族分层；关键契约漏检为 0（在冻结测试集）</td>
+</tr>
+<tr>
+<td>误阻断率</td>
+<td>正常运行却 BLOCK / 正常运行总数；INCONCLUSIVE 单列，不能混入 PASS</td>
+</tr>
+<tr>
+<td>计划有效率</td>
+<td>实际执行且产出新增有效证据的补测 / 全部额外补测</td>
+</tr>
+<tr>
+<td>根因定位</td>
+<td>首个可证实异常环节正确率；证据不足的案例另测正确拒判</td>
+</tr>
+<tr>
+<td>设备效率</td>
+<td>P50/P95 从排队至结果、真机占用分钟/版本；区分等待和执行</td>
+</tr>
+<tr>
+<td>任务规模</td>
+<td>1/3/10 台测试设备逐级负载，模拟设备掉线、SDK 异步、后端延迟</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>LLM tokens、调用次数、每新增检出故障的成本；同等预算对比固定脚本</td>
+</tr>
+<tr>
+<td>恢复与幂等</td>
+<td>租约超时、Worker 重启、重复 webhook、通知失败；不得二次提交业务请求</td>
+</tr>
+</tbody>
+</table>
+<h3>生产接入顺序</h3>
+<p>先在测试环境双链取样验证独立请求 ID，再接设备租约与队列，然后接 CI 影子报告（不阻断），由测试和风控确认契约稳定后才启用数据验收 gate。CI 结果保存原始构建 hash、契约 hash、任务版本、环境配置、运行日志和脱敏证据。灰度放量前先跑历史真实缺陷，避免只测试自造样例。</p>
+<p><strong>与 RiskAgent 集成：</strong> 按市场、数据批次及契约版本发布质量回执。RiskAgent 只读合格批次；质量状态不可用时报告证据缺口或暂停依赖任务。两项目共享 Harness 的鉴权、工具执行、追踪和任务恢复，而非各自实现一套。</p>
+</section><section class="v2" id="v2-simulated-metrics"><div class="kicker">V2.1 / 假设数据 · 非实测</div><h2>模拟性能报告与量化目标</h2><div class="callout"><p><strong>数据状态：手工构造的情景示例，未运行压测，也未部署验证。</strong></p><p>本节全部性能数值、样本计数和基线对照均为假设，用于明确测量口径与后续验收目标，不是已有实验、生产 SLA 或简历已完成成果。原材料的实验结果保留原口径。</p></div><h3>模拟条件</h3><p>假设环境：8 vCPU、16 GiB 调度服务、3 台独立测试设备、外部 LLM API（模型待选定），固定 36 个合成版本验收任务，连续 2 小时；每个任务使用同一版本化契约和约定测试路径。另设 180 个独立故障样例、100 个正常样例、90 个有明确根因的异常样例及 60 次受控中断，质量样例不计入吞吐测试。</p><h3>模拟结果（均为假设）</h3><div class="tablewrap"><table><thead><tr><th>指标</th><th>模拟值</th><th>统计口径</th></tr></thead><tbody><tr><td>首进度事件 P95</td><td>0.4 s</td><td>任务提交至收到排队或运行状态；不是 LLM 首 Token</td></tr><tr><td>端到端验收 P50 / P95</td><td>8 / 12 min</td><td>从提交至验收结果，含真机排队、等待和补测</td></tr><tr><td>设备占用</td><td>平均 8 min/版本</td><td>设备运行时长，不含排队；36×8÷(3×120)=80% 情景利用率</td></tr><tr><td>并发与吞吐</td><td>3 台设备；18 次验收/h</td><td>36 次结算/2h；成功生成有效验收报告 35/36，成功吞吐 17.5/h</td></tr><tr><td>验收执行成功率</td><td>97.2%（35/36）</td><td>成功生成有证据的 PASS 或 BLOCK 均计执行成功；不等于版本通过率</td></tr><tr><td>缺陷检出率</td><td>95.0%（171/180）</td><td>故障实例级，非原型中 7 类异常的覆盖数</td></tr><tr><td>正常样例误阻断率</td><td>2.0%（2/100）</td><td>假设正常集 98 PASS、2 BLOCK、0 INCONCLUSIVE</td></tr><tr><td>根因定位准确率</td><td>90.0%（81/90）</td><td>限定有独立参考根因的异常样例</td></tr><tr><td>模型 Token / 提交任务</td><td>8,000 input + 1,200 output</td><td>累计规划、诊断及补测；含重试</td></tr><tr><td>模型费用 / 成功验收</td><td>约 ¥0.026</td><td>假设 ¥2/¥8 每百万输入/输出 token：36×0.0256÷35；不含真机、计算和人工</td></tr><tr><td>故障恢复成功率</td><td>96.7%（58/60）</td><td>设备掉线、Worker 重启、通知故障各 20 次；幂等且可取回有效报告才算成功</td></tr></tbody></table></div><h3>优化前后情景对照（非实际 A/B 实验）</h3><div class="tablewrap"><table><thead><tr><th>指标</th><th>假设基线</th><th>假设候选</th><th>计算说明</th></tr></thead><tbody><tr><td>故障检出（同 180 例）</td><td>144/180（80%）</td><td>171/180（95%）</td><td>假设提升 15 个百分点；固定脚本 vs 自主诊断</td></tr><tr><td>验收 P95</td><td>18 min</td><td>12 min</td><td>假设缩短 33.3%；需固定设备、覆盖范围及故障组合</td></tr></tbody></table></div><h3>转为实测的条件</h3><p>必须对比固定脚本、单次 LLM 规划与自主诊断三种方案，验证额外补测是否值得模型成本。关键契约漏检为发布阻断项。以上样例均为假设，不可与原三批各 20 条事件的记录合并。</p><h3>简历可用的目标表述（不可写为已实现结果）</h3><p>待验证目标：以 3 台测试设备并行验收、18 次验收/h、P95 12 min、缺陷检出率 95% 和故障恢复率 96.7% 为模拟参考；使用固定脚本与自主诊断同题对照。</p></section>
+<section class="v2" id="v2-interview"><div class="kicker">V2 / 工程设计与验收</div><h2>实施路线与面试答辩</h2><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>交付物</th>
+<th>完成判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>修复真实对账工具，建立反向差/合法重传用例</td>
+<td>正常、重复、缺失、未知 ID、窗口未闭合均符合契约</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>真机/API/SDK 双链取样与可重复脚本</td>
+<td>能独立捕获真实提交 ID，关联完整证据</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>LangGraph 动态诊断、缺陷检索、MCP 工具</td>
+<td>C 相对 A 的新增有效证据可以复算</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>CI、异步任务、设备租约、飞书回执</td>
+<td>重启恢复、重复触发、环境隔离验收通过</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>历史缺陷试点与 SLO</td>
+<td>真实构建回归与审批记录可核对</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面试追问</th>
+<th>回答抓手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>为什么要 Agent？</td>
+<td>不是为了选固定四项工具；模型的增量来自非结构化变更理解、根因假设和动态补测；以 A/B/C 实验作证</td>
+</tr>
+<tr>
+<td>模型会绕过必检项吗？</td>
+<td>mandatory 由执行器强制合并，最终判定不依赖模型；工具只接受白名单与 schema</td>
+</tr>
+<tr>
+<td>总数相同为什么仍有问题？</td>
+<td>独立预期 ID 与实际计数对账；重复与漏报可以抵消；反向差与合法重传需另处理</td>
+</tr>
+<tr>
+<td>如何保证不误放行？</td>
+<td>环境失败/观察窗口未闭合不可视为通过；关键契约失败阻断；人审权限独立</td>
+</tr>
+<tr>
+<td>与 ShopAgent 的区别？</td>
+<td>都有动态工具执行，但这里有更明确的硬约束、缺陷家族留出、可证实的根因与放行边界</td>
+</tr>
+</tbody>
+</table>
+<p><strong>筛选优化：</strong> 可将项目归类为研发效能、智能测试、企业自动化；保留信贷 SDK 作为真实场景，不虚构电商客户。未完成的真机自主循环、MCP、CI 只能出现在设计章节。</p>
+</section><div class="appendix-title"><h2>原始项目详解与实验依据</h2><p>App 版本数据验收 Agent · 保留原始架构图、样例、数字及适用边界。以下章节中的生产接入设计仍属于设计。</p></div><section id="project-map"><h2>架构与执行路径</h2><p>本地回放从独立预期清单与事件批次开始；真机采集、补测联动和飞书流转属于接入设计。</p><div aria-label="架构视图" class="tabs"><button aria-controls="overview-map" data-view="overview-map" type="button">系统全图</button><button aria-controls="sequence-map" data-view="sequence-map" type="button">执行时序</button><button aria-controls="details-map" data-view="details-map" type="button">模块细图</button></div><figure class="figure-panel" id="overview-map"><button aria-pressed="false" class="zoom" type="button">放大</button><h3 class="viewname">系统全图</h3><div class="diagram-scroll" tabindex="0"><svg aria-label="系统架构，可点选模块查看直接依赖" class="system-map" role="group" viewbox="0 0 900 425" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tip" markerheight="7" markerunits="userSpaceOnUse" markerwidth="7" orient="auto" refx="6.5" refy="3.5"><path d="M0 0 L7 3.5 L0 7 z" fill="#305f9d"></path></marker></defs><rect fill="#eaf1fb" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="14"></rect><text fill="#305f9d" font-size="14" font-weight="700" text-anchor="start" x="22" y="59">定义验收</text><rect fill="#eaf1fb" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="118"></rect><text fill="#305f9d" font-size="14" font-weight="700" text-anchor="start" x="22" y="163">运行计划</text><rect fill="#eaf1fb" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="222"></rect><text fill="#305f9d" font-size="14" font-weight="700" text-anchor="start" x="22" y="267">取证校验</text><rect fill="#eaf1fb" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="326"></rect><text fill="#305f9d" font-size="14" font-weight="700" text-anchor="start" x="22" y="371">判定复测</text><path d="M342 54.0 H378" data-a="0" data-b="1" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M602 54.0 H638" data-a="1" data-b="2" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M475.0 80 V92 H231.0 V130" data-a="1" data-b="3" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M491.0 80 V99 H491.0 V130" data-a="1" data-b="4" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M767.0 80 V113 H767.0 V130" data-a="2" data-b="5" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M602 158.0 H638" data-a="4" data-b="5" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M215.0 184 V203 H215.0 V234" data-a="3" data-b="6" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M231.0 184 V210 H475.0 V234" data-a="3" data-b="7" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M767.0 184 V203 H767.0 V234" data-a="5" data-b="8" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M231.0 288 V299 H751.0 V290" data-a="6" data-b="8" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M602 262.0 H638" data-a="7" data-b="8" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M751.0 288 V314 H507.0 V338" data-a="8" data-b="10" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M767.0 288 V321 H767.0 V338" data-a="8" data-b="11" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><path d="M380 366.0 H344" data-a="10" data-b="9" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M602 366.0 H638" data-a="10" data-b="11" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#305f9d" stroke-width="1.55"></path><g aria-label="版本任务，查看连接" class="map-node" data-n="0" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="120" y="28"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="50">版本任务</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="69">市场、App 构建与 SDK</text></g><g aria-label="变更解析，查看连接" class="map-node" data-n="1" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="380" y="28"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="50">变更解析</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="69">受影响字段与行为路径</text></g><g aria-label="版本契约，查看连接" class="map-node" data-n="2" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="640" y="28"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="50">版本契约</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="69">单位、哨兵值、必检项</text></g><g aria-label="行为脚本［设计］，查看连接" class="map-node" data-n="3" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="120" y="132"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="154">行为脚本［设计］</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="173">直接提交、草稿恢复</text></g><g aria-label="Qwen 工具提案，查看连接" class="map-node" data-n="4" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="380" y="132"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="154">Qwen 工具提案</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="173">受限工具名与输出结构</text></g><g aria-label="强制补项，查看连接" class="map-node" data-n="5" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="640" y="132"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="154">强制补项</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="173">合并去重，校验计划</text></g><g aria-label="独立预期清单，查看连接" class="map-node" data-n="6" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="120" y="236"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="258">独立预期清单</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="277">业务成功记录 / 合成 ID</text></g><g aria-label="实际上报批次，查看连接" class="map-node" data-n="7" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="380" y="236"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="258">实际上报批次</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="277">收集窗口、原始事件</text></g><g aria-label="四类检查工具，查看连接" class="map-node" data-n="8" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="640" y="236"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="258">四类检查工具</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="277">字段、时间、关联、分布</text></g><g aria-label="旧包对照［设计］，查看连接" class="map-node" data-n="9" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="120" y="340"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="362">旧包对照［设计］</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="381">隔离版本与路径因素</text></g><g aria-label="失败证据，查看连接" class="map-node" data-n="10" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="380" y="340"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="362">失败证据</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="381">请求 ID、字段、期望与实测</text></g><g aria-label="验收回执，查看连接" class="map-node" data-n="11" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#305f9d" stroke-opacity=".65" width="222" x="640" y="340"></rect><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="362">验收回执</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="381">阻断、修复重跑与留痕</text></g></svg></div><p aria-live="polite" class="node-reading" data-default="点选模块可查看直接上下游。实线表示依赖或交付，虚线表示按条件触发。">点选模块可查看直接上下游。实线表示依赖或交付，虚线表示按条件触发。</p><figcaption>预期与实际是独立收集的两份输入；对账比较两者。实测使用合成事件，现场补测与版本通知单列为接入方案。</figcaption></figure><figure class="figure-panel" id="sequence-map"><button aria-pressed="false" class="zoom" type="button">放大</button><h3 class="viewname">一次任务的执行时序</h3><div class="diagram-scroll" tabindex="0"><svg aria-label="一次请求的时序图" role="img" viewbox="0 0 890 498" xmlns="http://www.w3.org/2000/svg"><defs><marker id="seq-tip" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0 L7 3.5 L0 7 z" fill="#305f9d"></path></marker></defs><rect fill="#eaf1fb" height="37" rx="5" stroke="#305f9d" width="132" x="31" y="12"></rect><path d="M97 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="97" y="36">测试人员</text><rect fill="#eaf1fb" height="37" rx="5" stroke="#305f9d" width="132" x="204" y="12"></rect><path d="M270 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="270" y="36">验收 Agent</text><rect fill="#eaf1fb" height="37" rx="5" stroke="#305f9d" width="132" x="377" y="12"></rect><path d="M443 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="443" y="36">行为 / 取样</text><rect fill="#eaf1fb" height="37" rx="5" stroke="#305f9d" width="132" x="550" y="12"></rect><path d="M616 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="616" y="36">工具执行器</text><rect fill="#eaf1fb" height="37" rx="5" stroke="#305f9d" width="132" x="723" y="12"></rect><path d="M789 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#305f9d" font-size="15" font-weight="700" text-anchor="middle" x="789" y="36">版本负责人</text><path d="M101 88 H265" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="193.20000000000002" x="86.89999999999999" y="60"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="183.5" y="76">提供构建信息、变更和目标契约</text><path d="M274 140 H438" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="218.8" x="247.1" y="112"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="356.5" y="128">设计：选择直接提交与恢复提交路径</text><path d="M447 192 H611" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="231.60000000000002" x="413.7" y="164"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="529.5" y="180">分别交出预期 ID、实际事件和基线</text><path d="M274 244 H611" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="180.4" x="352.8" y="216"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="443.0" y="232">模型工具名与契约必检项合并</text><path d="M620 296 H784" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="218.8" x="593.1" y="268"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="702.5" y="284">输出异常码、请求 ID、值及版本</text><path d="M785 348 H448" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="257.20000000000005" x="487.4" y="320"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="616.0" y="336">必要时补跑旧包或相邻路径，控制其他变量</text><path d="M447 400 H611" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="231.60000000000002" x="413.7" y="372"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="529.5" y="388">换入修复批次，固定原契约和预期清单</text><path d="M612 452 H102" marker-end="url(#seq-tip)" stroke="#305f9d" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="231.60000000000002" x="240.7" y="424"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="356.5" y="440">返回复测回执；记录首轮与复测的关联</text></svg></div><figcaption>从受理到复测沿用同一任务标识，修复批次使用新的批次标识。涉及真机补测的连线展示接入设计。</figcaption></figure><div class="figure-panel gallery" id="details-map"><h3 class="viewname">模块内部的决策与失败路径</h3><details open=""><summary>把模型提案转换为可执行计划</summary><p>回放中模型仅选 schema 与 distribution。执行器补齐 time 与 lineage，并保留计划来源，以便复现模型遗漏。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="把模型提案转换为可执行计划" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>把模型提案转换为可执行计划</title><defs><marker id="gal-app-0-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#275992"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-app-0-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="680" x="110.0" y="7"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">冻结候选构建与版本契约</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">读取预期事件类型、SDK 版本、必检工具和已知变更</text><rect fill="#fcfdfd" height="21" width="76" x="112.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">变更语义</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">Qwen 提议工具</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">受限工具名与 JSON 输出格式</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">校验工具提案</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">拒绝未知名称和无效参数</text><rect fill="#fcfdfd" height="21" width="76" x="412.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">硬性要求</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">读契约必检项</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">从版本契约得到四类检查</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">合并和去重</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">保留每项来自模型或契约的依据</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">执行条件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">检查样本与预期清单</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">核对运行轮次、构建与基线范围</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">缺依赖时挂起</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">记录待补批次并保留已完成步骤</text><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="795" x="52.5" y="293"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">执行计划和检查回执</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">对具备依赖的检查逐项记录输入与返回；覆盖不足不能签发通过</text></svg></div></details><details><summary>按请求 ID 对账</summary><p>候选批次与预期清单各有 20 条。逐个请求才能发现错配；反向集合差在当前原型中属于已发现的缺口。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="按请求 ID 对账" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>按请求 ID 对账</title><defs><marker id="gal-app-1-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#275992"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-app-1-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="680" x="110.0" y="7"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">对齐目标版本、行为路径和收集窗口</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">预期 ID 来自独立业务记录，上报 ID 来自 SDK 事件</text><rect fill="#fcfdfd" height="21" width="60" x="120.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">预期侧</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">预期集合减实际集合</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">每个成功提交应找到对应事件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">test-03 缺失</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">保留原提交标识与采集窗口</text><rect fill="#fcfdfd" height="21" width="60" x="420.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">实际侧</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">按请求统计事件数</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">一笔提交只允许一条验收目标事件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">test-04 重复</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">核对重传、错绑以及去重约定</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">强化契约</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">实际集合减预期集合</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">先筛选目标事件及执行轮次</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">发现意外 ID</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">此反向检查需补入生产验收</text><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="795" x="52.5" y="293"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">证据回执</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">保存差集、重复次数和样本行；相同错配可能同时触发缺失与重复</text></svg></div></details><details><summary>从失败证据安排补测</summary><p>控制变量后对照旧包、同包其他路径与修复包。真机取样和补测联动属于接入设计，候选与修复的固定批次在本地已回放。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="从失败证据安排补测" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>从失败证据安排补测</title><defs><marker id="gal-app-2-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#275992"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-app-2-arrow)" stroke="#275992" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="680" x="110.0" y="7"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">登记异常码与可复现输入</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">绑定版本、动作步骤、请求 ID、预期字段与实际值</text><rect fill="#fcfdfd" height="21" width="76" x="112.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">版本因素</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">同设备跑旧包</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">固定账户、路径和 SDK 条件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">记录版本间差异</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">保留各构建的原始事件与请求</text><rect fill="#fcfdfd" height="21" width="76" x="412.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">路径因素</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">同包改变操作路径</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">直接提交与草稿恢复分别取样</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">比较差异范围</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">区分全路径问题与局部状态恢复问题</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">修复验证</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">修复批次重走原契约</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">沿用独立预期及初次失败场景</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">生成复测回执</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">同时记录原缺陷和相邻路径结果</text><rect fill="#eaf1f9" height="53" rx="7" stroke="#275992" width="795" x="52.5" y="293"></rect><text fill="#275992" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">版本负责人查看证据与复测状态</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">设计中把批次关联与回执同步飞书；完整发布由既有审批流程决定</text></svg></div></details></div></section><section id="casebook"><h2>样例与证据</h2><p>查看故障注入结果，可逐项检查输入、现象与解释。</p><div class="case-buttons"><button aria-controls="case-1" data-case="case-1" type="button">缺失与错配</button><button aria-controls="case-2" data-case="case-2" type="button">时间单位</button><button aria-controls="case-3" data-case="case-3" type="button">设备内存</button></div><div class="caseview" id="case-1"><h3>缺失与错配</h3><p><b>输入</b>候选批次有 20 个上报，预期也是 20 个请求。</p><p><b>观察</b>test-04 重复、test-03 缺失。单靠行数无法发现。</p><p><b>判断</b>同一错配可产生两个错误码；不要将错误码数量当作独立事故数。</p></div><div class="caseview" id="case-2"><h3>时间单位</h3><p><b>输入</b>仅把一笔申请时间由毫秒改成秒，字段类型仍是整数。</p><p><b>观察</b>仅模型提案：PASS；加入契约必检：BLOCK。</p><p><b>判断</b>运行中的毫秒取值范围断言命中 EPOCH_UNIT_OR_RANGE。</p></div><div class="caseview" id="case-3"><h3>设备内存</h3><p><b>输入</b>7 条传回 −9999，1 条缺字段；同条件基线为 0/20。</p><p><b>观察</b>候选缺失率 8/20 = 40%，超出样例阈值 15 个百分点。</p><p><b>判断</b>合成批次的异常比例说明契约可抓住问题；线上告警阈值需按市场与机型校准。</p></div></section><section id="app-story">
+<h2>验的是什么：一次申请能否产生可用的风控记录</h2>
+<p>海外信贷 App 由客户端团队发版，国内风控团队消费 SDK 上报的数据。用户按下“提交”，页面提示成功，只能说明申请流程走通。申请 ID 是否对应正确订单、时间是否落入正确窗口、设备字段是否真有可用值，还要沿上报链检查。等模型监控出现异常才回查版本，客户构成变化与采集变化已经混在一起。</p>
+<p>验收从一份版本变更单开始，到一份有证据的字段回执结束。客户端拿请求 ID 复现，测试人员拿路径补测，算法同事据批次状态决定能否使用这些特征。参考《智能数据治理 Agent》里的元数据、血缘和质量工具分工，这里把治理对象收窄到一条具体链路：<strong>用户操作 → 业务提交 → SDK 事件 → 入库字段 → 特征输入</strong>。</p>
+<div class="callout"><strong>交付边界</strong><p>批次回放已经验证模型计划、契约补项、四类检查和修复复测。真机取样、按异常动态补测、状态持久化和飞书同步是生产接入设计。每批含 20 条合成事件。字段错误可回查原始行；漏报回查独立预期 ID；分布漂移回查新旧批次统计。</p></div>
+</section>
+<section id="app-resume">
+<h2>简历描述与个人职责</h2>
+<dl><dt><strong>S · 业务背景</strong></dt><dd>发版前由风控同事手动操作测试包，再逐项对照上报。页面成功、事件总量相等时仍可能有一笔重复、另一笔漏报；一个有值的整数字段也可能是缺失占位符。</dd>
+<dt><strong>T · 个人任务</strong></dt><dd>将人工验包经验转换为受约束的工具计划和可执行的版本契约，构建批次回放原型。让失败回执同时交代构建、请求、违反的规则和证据，设计从真机动作走到复测回执的接入链路。</dd>
+<dt><strong>A · 关键实现</strong></dt><dd>用 Ollama 调用 Qwen2.5-7B，以 JSON Schema 限制工具名；Python 执行器合并模型提议与契约必检项。以独立预期 ID 做请求对账，把字段缺失和 SDK 哨兵值纳入同一缺失口径。固定输入后分别移除必检约束、注入单一故障，测量哪些错误会被放过。</dd>
+<dt><strong>R · 验证结果</strong></dt><dd>三批合成数据各 20 条。候选批次中，模型所选工具检出 4 类异常，完整契约检出 7 类；单独注入时间单位错误、单独注入请求 ID 错配时，仅模型方案均放行，完整契约均阻断。修复批次按相同预期清单和契约复测通过。</dd></dl>
+<p><strong>技术栈</strong>　Python · Qwen2.5-7B · Ollama · JSON Schema · 版本化数据契约 · 单故障注入与回归回放</p>
+</section>
+<section id="app-architecture">
+<h2>系统架构：谁选工具，谁能决定通过</h2>
+<p>任务有三类输入：版本变更说明决定优先查什么；审核过的字段契约决定至少查什么；预期清单和实际上报提供判定依据。模型仅生成计划，确定性执行器保有验收判定权。</p>
+<div class="flow">
+<div class="lane"><h4>版本与计划</h4><ol><li>锁定市场、构建号、SDK 版本和基线</li><li>按版本读取契约与事件要求</li><li>模型解析变更，提出工具集合</li><li>校验工具名，合并必检项并去重</li></ol></div>
+<div class="lane"><h4>行为与取证</h4><ol><li>计划选择直接提交或恢复提交路径</li><li>真机设计通过业务响应生成预期清单</li><li>采集端独立记录 SDK 原始事件</li><li>等候上报窗口并冻结批次；本地从此处回放</li></ol></div>
+<div class="lane"><h4>执行与判定</h4><ol><li>独立执行结构、时间、关联、分布检查</li><li>生成错误码、实际值和请求证据</li><li>检查项目完整性与批次状态</li><li>输出 PASS 或 BLOCK，保留首次回执</li></ol></div>
+<div class="lane"><h4>补测与协作</h4><ol><li>按异常选择信息量最大的补测路径</li><li>研发定位并提交修复构建</li><li>同口径复测，关联父轮次及新回执</li><li>飞书按轮次同步进展，失败例进入回归集</li></ol></div>
+</div>
+<h3>接口与状态如何衔接</h3>
+<div class="tablewrap"><table><thead><tr><th>职责 / 接口</th><th>输入 → 输出</th><th>防错条件</th></tr></thead><tbody>
+<tr><td>版本受理</td><td>变更说明、构建号、预期 SDK → 已冻结的契约和基线引用</td><td>构建号和 SDK 版本分别留存，同一新包可以混报旧 SDK。</td></tr>
+<tr><td>计划生成</td><td>变更和注册工具 → 建议工具及补测候选</td><td>实际计划仅用白名单枚举；模型超时可直接执行必检集并登记降级。</td></tr>
+<tr><td>事件取证</td><td>执行批次、测试账号、成功业务响应 → 预期与实测两份独立清单</td><td>按运行与环境隔离样本。先按预期 SDK 筛掉旧事件会掩盖混报。</td></tr>
+<tr><td>质量执行器</td><td>契约、基线、当前样本、预期 ID、计划 → 规则发现与判定</td><td>保留原始重复事件；批次为空时阻断，不能把零条记录解释为零个问题。</td></tr>
+<tr><td>复测与通知</td><td>失败回执、修复构建 → 新轮次、差异与证据链接</td><td>设计以构建号和轮次隔离历史状态。通知重试使用幂等键，旧回执不能覆盖新结果。</td></tr>
+</tbody></table></div>
+</section>
+<section id="app-contract">
+<h2>工具契约与验收判据</h2>
+<p>Qwen 在已记录的规划中只返回 <code>schema</code> 和 <code>distribution</code>。这是一份结构合法的计划，遗漏了两个必要检查。执行器从 SDK 2.1 契约读取四个必检工具，合并去重后再执行。表中为同一候选批次的实测发现。</p>
+<div class="tablewrap"><table><thead><tr><th>工具</th><th>实际判据</th><th>本批次证据</th><th>影响</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>按类型和必填项验证请求、版本、时间、内存字段；核对目标 SDK</td><td>一行缺 <code>device_mb</code>，一行为字符串 <code>"4096"</code>，另一行仍报 2.0</td><td>缺值、转换失败或错误版本的数据进入同批特征</td></tr>
+<tr><td><code>time</code></td><td>整数时间值须在契约允许的毫秒区间内</td><td>样本值 <code>1760000000</code>，类型正确、数值超出毫秒区间</td><td>按时间窗聚合时落错日期；错误码同时涵盖单位或范围异常</td></tr>
+<tr><td><code>lineage</code></td><td>在“一次提交一条事件”的样例契约下，逐个统计实际 ID，并检查预期 ID 覆盖</td><td><code>test-04</code> 出现 2 次，<code>test-03</code> 无对应记录</td><td>20 个预期对 20 条上报仍会漏掉一笔。重复和缺失可能是同一次错绑的两个表现</td></tr>
+<tr><td><code>distribution</code></td><td>将缺字段、空值、−9999 计入缺失；比较相同条件下新旧批次缺失率</td><td>7 个哨兵值 + 1 个缺字段，即 8/20；基线 0/20，增幅 40 个百分点，超过样例阈值 15 个百分点</td><td>区分采集质量变化与设备群体变化；因果仍需结合客户端和入库记录判断</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>规则的盲区</strong><p>在干净批次追加一个预期外的全新 ID，当前原型返回 PASS。它检查了重复和“预期集合减实际集合”，没有检查相反方向。严要求一对一的路径应增加反向集合差；若采集流含心跳或后台事件，应先按事件类型和执行轮次隔离。直接比较两个未经筛选的全集会产生误报。</p></div>
+</section>
+<section id="app-workflow">
+<h2>一条失败路径：从测试动作到可复现证据</h2>
+<p><strong>接入设计案例。</strong>申请页增加草稿恢复。直接提交可保留渠道字段，恢复后提交却出现空值。测试目标是锁定第一个可证明的异常环节，避免客户端、SDK 和数据平台重复排查。</p>
+<div class="flow"><div class="lane"><h4>业务测试员与 RPA</h4><ol><li>安装目标构建，重置账号草稿</li><li>填写、退出、恢复，断言回到正确页面</li><li>提交后从业务成功响应记录脱敏 ID</li></ol></div><div class="lane"><h4>采集与对账</h4><ol><li>按运行 ID 获取客户端、SDK、入库侧的可用记录</li><li>等待约定异步窗口；窗口未结束先挂起</li><li>逐层比对渠道字段，记录证据边界</li></ol></div><div class="lane"><h4>Agent 与研发</h4><ol><li>选择新版直接提交，检验路径差异</li><li>选择旧版恢复提交，检验版本差异</li><li>提交修复构建，重跑失败路径及契约必检集</li></ol></div></div>
+<h3>为什么要用 Agent</h3><p>字段类型、关联完整性和版本阈值都可以编码。需要模型参与的是从不同措辞的变更说明中选择诊断工具，以及在生产设计中根据新证据挑选下一次测试。如果只有一个构建、一张字段表和固定路径，直接跑契约就足够。评价 Agent 的增量价值，应在留出的真实变更单上比较额外命中的路径、无效补测次数，以及从变更单到可复现报告的总耗时。</p>
+<div class="tablewrap"><table><thead><tr><th>出现的情况</th><th>下一步和产出</th></tr></thead><tbody>
+<tr><td>页面操作未执行成功，未取得业务提交 ID</td><td>停止这条路径，记录动作或环境失败。无法据此判定 SDK 漏报。</td></tr>
+<tr><td>业务已提交，采集窗口尚未结束</td><td>保留观察点，等候窗口关闭；超时后根据证据区分掉线、迟到与漏报。</td></tr>
+<tr><td>只在新版本的恢复提交路径缺字段</td><td>以直接提交和旧版恢复作为对照，缩小到“新构建 × 恢复路径”；在哪一层首次观测到缺值，就把问题定位至该层及其上游。</td></tr>
+<tr><td>客户端请求可见字段，入库侧为空</td><td>补看 SDK 出包、采集端和映射记录；缺少中间记录时，只报告两个可见节点之间存在差异。</td></tr>
+</tbody></table></div>
+</section>
+<section id="app-results">
+<h2>验收结果：完整批次与单故障对照</h2>
+<p>这里回放的是同一套冻结样本。仅看“候选批次被阻断”区分不了模型是否漏选工具：一个明显的缺字段便足以使整批失败。单故障实验从修复批次出发，每次只改一个条件，才能暴露这个问题。</p>
+<div class="tablewrap"><table><thead><tr><th>输入与预期</th><th>仅执行模型建议</th><th>叠加必检契约</th></tr></thead><tbody>
+<tr><td>完整候选批次，有多类注入错误</td><td>BLOCK，4 类发现</td><td>BLOCK，7 类发现</td></tr>
+<tr><td>只将一笔时间戳从毫秒改为秒</td><td>PASS，误放行</td><td>BLOCK，时间单位或范围异常</td></tr>
+<tr><td>只把一笔请求 ID 改为另一个已有 ID</td><td>PASS，误放行</td><td>BLOCK，同时报告重复与缺失</td></tr>
+<tr><td>修复批次，契约和预期清单相同</td><td>PASS</td><td>PASS，0 项异常</td></tr>
+<tr><td>干净批次额外插入未知 ID</td><td>PASS</td><td>PASS，揭示现有关联规则的覆盖缺口</td></tr>
+</tbody></table></div>
+<p>7 类发现对应缺字段、类型错误、版本混报、时间范围错误、重复 ID、预期 ID 缺失和缺失率升高。这些发现可以同时由少数行触发，不能换算成 7 次生产故障。单故障实验验证了契约补项可拦住模型漏查；规划能否为团队节省人工，需对照真实变更单单独测量。</p>
+</section>
+<section id="app-production">
+<h2>生产接入：用什么条件决定放量</h2>
+<div class="tablewrap"><table><thead><tr><th>优先级与依赖</th><th>验收动作</th><th>失败时的处理</th></tr></thead><tbody>
+<tr><td>首先打通真实双链取样</td><td>选历史缺陷和两个测试构建，独立记录业务成功 ID 与 SDK 事件；固定账号、市场、机型、权限和后端配置</td><td>无法建立独立预期时，将结果解释为批次健康检查；暂停请求遗漏结论</td></tr>
+<tr><td>明确异步与重传语义</td><td>按事件类型定义唯一键、收集窗口和迟到策略；注入合法重试、超窗到达及预期外 ID，检查各状态</td><td>环境问题和证据未齐标记待复测。带副作用的提交不可盲目重试，应先查业务结果</td></tr>
+<tr><td>防止设备和批次串用</td><td>设备租约、构建与轮次绑定；用相同账号在不同版本运行，检查截图、日志与请求清单仍可隔离</td><td>出现跨批关联时隔离批次；超时后释放设备，保留脱敏日志</td></tr>
+<tr><td>控制模型与协作依赖</td><td>限制模型工具集合、补测轮数及总耗时；模型不可用时走契约必检集；按构建、路径、轮次记录轨迹</td><td>缺建议时标记降级；飞书通知失败独立重试，回执保留在结果库</td></tr>
+<tr><td>发布门槛与责任</td><td>风控审核字段口径，客户端确认复现，测试负责人批准版本数据验收。观测已知缺陷漏检率、干净样本误阻断率、可复现率和异常定位耗时</td><td>关键契约违反阻断数据验收；发布负责人依组织流程决定整个 App 是否发版</td></tr>
+</tbody></table></div>
+<p><strong>一次录入怎么复用。</strong> 测试人员维护“填写 → 退出 → 恢复 → 提交”的动作脚本，将构建号、机型、权限状态及输入值设为参数。每组参数实际产生的请求 ID、事件和截图单独归档，驱动可重复执行。飞书多维表格按构建与轮次关联负责人、证据和复测回执。若版本变更已通过表单结构化提交，可直接启动验收；若入口主要是散落的说明文档，WorkBuddy 可把它们整理成供测试人员确认的任务草稿，其价值可以用草稿一次采纳率和整理时间验证。</p><p>当多个构建争抢真机时，可接移动测试驱动与现有任务队列；已有平台能提供账号隔离、日志和设备租约时优先复用。飞书多维表格负责让不同岗位看见同一构建的进展；WorkBuddy 可协助把办公变更单整理成任务草稿，这些入口均不拥有修改契约或放行失败批次的权限。</p>
+</section>
+<section id="app-interview">
+<h2>面试走读与追问</h2>
+<blockquote>我们在风控侧验 App 的时候，最担心“页面没问题、数据用不了”。我做了一个回放原型：模型按改动选检查工具，程序保证关键项必跑，再拿独立的预期 ID 对账。一次 20 条对 20 条的测试里，简单比较总数完全看不出异常，逐笔对账才看到一个请求重复、另一个缺失。把同类错误单独注入后，仅模型计划会通过，契约能阻断。这个实验明确了模型负责规划、验收规则负责放行的边界。</blockquote>
+<h3>为什么不能直接去重后计数？</h3><p>先去重会破坏重复次数和原始证据。应先保留事件及到达时间，按契约区分合法重传、业务重复和错绑，再对账。</p>
+<h3>20 条样本如何支撑版本判断？</h3><p>字段类型错误、请求错配均有具体反例，足以证明这个批次违反约定。20 条样本对线上分布代表性有限；真实缺失率报警要按市场、机型、用户路径分层，选择样本量条件和对应基线。</p>
+<h3>模型会不断补测吗？</h3><p>候选步骤必须能区分尚未区分的原因，达到次数、设备或时间预算就交给人工，附已排除因素与缺少的证据。原型已经验证校验器边界，动态真机补测要用留出变更集另行验收。</p>
+<h3>它与 RiskAgent 如何衔接？</h3><p>验收回执给出数据来源、版本、批次和质量结果，分析中台在取数前核查依赖的批次。版本验收解决“观测到的字段是否可信”；分析中台解决“这些数据支持什么业务结论”。</p>
+</section>
+<section class="references" id="sources"><h2>模板对照与复核材料</h2><p>采用数据治理模板中的工具规划、取证与质量回执，将检查对象落到单个构建、事件批次及独立预期请求。</p><h3>参考架构</h3><ul><li><span class="source-unavailable">49-数据治理行业-智能数据治理Agent（原文件引用，未随本次上传提供）</span></li></ul><h3>本地证据</h3><ul><li><span class="source-unavailable">验包实现与必检工具（原文件引用，未随本次上传提供）</span> · <code>audit.py</code></li><li><span class="source-unavailable">版本验收输入样例（原文件引用，未随本次上传提供）</span> · <code>assets/audit_batch.json</code></li><li><span class="source-unavailable">批次验证记录（原文件引用，未随本次上传提供）</span> · <code>results/acceptance.json</code></li></ul><p class="foot">原始参考文档和本地代码路径仅用于说明证据来源；本包未包含对应代码、数据及日志。</p></section><section id="sample-trace" class="v2"><h2>完整输入输出与证据走读（模拟）</h2><p>以下为新构造的示例接口与轨迹，不是实际系统日志。用于从请求、状态到证据逐步口述。</p><pre>{
+  &quot;status&quot;: &quot;SIMULATED_WALKTHROUGH_NOT_EXECUTION_LOG&quot;,
+  &quot;request&quot;: {
+    &quot;run_id&quot;: &quot;sim-uat-002&quot;,
+    &quot;build_id&quot;: &quot;v2026.11&quot;,
+    &quot;sdk_version&quot;: &quot;3.4.0&quot;,
+    &quot;contract_version&quot;: &quot;sim-c3&quot;,
+    &quot;observation_closed&quot;: true
+  },
+  &quot;expected_ids&quot;: [
+    &quot;REQ-001&quot;,
+    &quot;REQ-002&quot;,
+    &quot;REQ-003&quot;,
+    &quot;REQ-004&quot;,
+    &quot;REQ-005&quot;,
+    &quot;REQ-006&quot;,
+    &quot;REQ-007&quot;,
+    &quot;REQ-008&quot;,
+    &quot;REQ-009&quot;,
+    &quot;REQ-010&quot;,
+    &quot;REQ-011&quot;,
+    &quot;REQ-012&quot;,
+    &quot;REQ-013&quot;,
+    &quot;REQ-014&quot;,
+    &quot;REQ-015&quot;,
+    &quot;REQ-016&quot;,
+    &quot;REQ-017&quot;,
+    &quot;REQ-018&quot;,
+    &quot;REQ-019&quot;,
+    &quot;REQ-020&quot;
+  ],
+  &quot;mandatory&quot;: [
+    &quot;schema&quot;,
+    &quot;time&quot;,
+    &quot;lineage&quot;,
+    &quot;distribution&quot;
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;code&quot;: &quot;MISSING&quot;,
+      &quot;request_id&quot;: &quot;REQ-004&quot;
+    },
+    {
+      &quot;code&quot;: &quot;DUPLICATE&quot;,
+      &quot;request_id&quot;: &quot;REQ-005&quot;
+    },
+    {
+      &quot;code&quot;: &quot;TIME_FORMAT&quot;,
+      &quot;request_id&quot;: &quot;REQ-007&quot;
+    },
+    {
+      &quot;code&quot;: &quot;REQUIRED_FIELD&quot;,
+      &quot;request_id&quot;: &quot;REQ-009&quot;
+    },
+    {
+      &quot;code&quot;: &quot;SENTINEL&quot;,
+      &quot;request_id&quot;: &quot;REQ-011&quot;
+    },
+    {
+      &quot;code&quot;: &quot;VERSION_MISMATCH&quot;,
+      &quot;request_id&quot;: &quot;REQ-013&quot;
+    },
+    {
+      &quot;code&quot;: &quot;OUT_OF_RANGE&quot;,
+      &quot;request_id&quot;: &quot;REQ-015&quot;
+    }
+  ],
+  &quot;verdict&quot;: &quot;BLOCK&quot;,
+  &quot;next_action&quot;: &quot;修复后新建run并关联parent_run_id&quot;
+}</pre><p><span title="该附件仅保留在原本地资料包">查看/保存示例JSON（本地附件）</span> · <a href="07-metrics.html">查看全部模拟数据与口径</a></p></section><section id="full-qa" class="v2"><div class="kicker">面试实战 · 新增</div><h2>专项技术题与连续追问 · 36题</h2><p>先看问题独立作答，再展开参考答案。新增问题覆盖企业应用、交付、模型优化和架构质疑。</p><div class="toolbar"><input placeholder="搜索题目 / 答案 / 技术关键词" oninput="filterQA(this.value)"><button onclick="toggleQA(true)">展开全部</button><button onclick="toggleQA(false)">收起全部</button></div><details class="qa" data-q="用一句话介绍TestAgent。 它是面向App SDK版本验收的智能测试与数据质量保障原型：模型理解变更、提出测试计划，确定性工具执行数据契约检查，系统根据证据诊断异常并输出可追溯验收结论。"><summary>01. 用一句话介绍TestAgent。</summary><p><span class="answer-label">参考回答</span><br/>它是面向App SDK版本验收的智能测试与数据质量保障原型：模型理解变更、提出测试计划，确定性工具执行数据契约检查，系统根据证据诊断异常并输出可追溯验收结论。</p></details><details class="qa" data-q="为什么这个项目需要Agent？ 固定字段检查可以写脚本。Agent的价值是理解非结构化变更说明、结合历史缺陷提出动态探索测试、根据异常证据选择下一步诊断。需要通过A/B/C对照证明动态探索比固定回归多发现了有价值的问题。"><summary>02. 为什么这个项目需要Agent？</summary><p><span class="answer-label">参考回答</span><br/>固定字段检查可以写脚本。Agent的价值是理解非结构化变更说明、结合历史缺陷提出动态探索测试、根据异常证据选择下一步诊断。需要通过A/B/C对照证明动态探索比固定回归多发现了有价值的问题。</p></details><details class="qa" data-q="项目里的四类必检工具是什么？ 结构/字段、时间范围、请求关联、数据分布。四项属于mandatory，由执行器强制合并，不允许模型删除。"><summary>03. 项目里的四类必检工具是什么？</summary><p><span class="answer-label">参考回答</span><br/>结构/字段、时间范围、请求关联、数据分布。四项属于mandatory，由执行器强制合并，不允许模型删除。</p></details><details class="qa" data-q="为什么模型不能决定PASS？ 模型可能漏检、误解或受提示注入影响。最终PASS/BLOCK必须由确定性规则和证据决定；模型只负责规划、解释和提出补测建议。"><summary>04. 为什么模型不能决定PASS？</summary><p><span class="answer-label">参考回答</span><br/>模型可能漏检、误解或受提示注入影响。最终PASS/BLOCK必须由确定性规则和证据决定；模型只负责规划、解释和提出补测建议。</p></details><details class="qa" data-q="PASS、BLOCK、INCONCLUSIVE怎么区分？ PASS表示必检项通过且观察窗口闭合；BLOCK表示明确违反关键契约；INCONCLUSIVE表示环境故障、数据未到齐或证据不足。不能把“没观察到异常”当作PASS。"><summary>05. PASS、BLOCK、INCONCLUSIVE怎么区分？</summary><p><span class="answer-label">参考回答</span><br/>PASS表示必检项通过且观察窗口闭合；BLOCK表示明确违反关键契约；INCONCLUSIVE表示环境故障、数据未到齐或证据不足。不能把“没观察到异常”当作PASS。</p></details><details class="qa" data-q="为什么总数相同仍然可能错？ 预期20个请求，实际也有20条事件，但REQ-004漏报，REQ-005重复上报，计数抵消。必须按独立请求ID逐笔对账，分别检查missing、duplicate和unexpected。"><summary>06. 为什么总数相同仍然可能错？</summary><p><span class="answer-label">参考回答</span><br/>预期20个请求，实际也有20条事件，但REQ-004漏报，REQ-005重复上报，计数抵消。必须按独立请求ID逐笔对账，分别检查missing、duplicate和unexpected。</p></details><details class="qa" data-q="如何识别重复上报？ 根据业务定义唯一键，如request_id+event_type+event_version；保留原始记录，区分合法重传、重复消费和业务重复事件。不能仅按整行内容去重。"><summary>07. 如何识别重复上报？</summary><p><span class="answer-label">参考回答</span><br/>根据业务定义唯一键，如request_id+event_type+event_version；保留原始记录，区分合法重传、重复消费和业务重复事件。不能仅按整行内容去重。</p></details><details class="qa" data-q="秒和毫秒错位怎么发现？ 定义字段单位和合理时间范围，校验timestamp量级、时区和事件顺序；把语义契约纳入校验，而不是只检查字段类型为整数。"><summary>08. 秒和毫秒错位怎么发现？</summary><p><span class="answer-label">参考回答</span><br/>定义字段单位和合理时间范围，校验timestamp量级、时区和事件顺序；把语义契约纳入校验，而不是只检查字段类型为整数。</p></details><details class="qa" data-q="SDK哨兵值是什么？ 客户端在采集失败或字段不可用时写入的特殊值，例如-999或固定字符串。它可能通过类型校验，却不是真实业务值，应按字段契约识别。"><summary>09. SDK哨兵值是什么？</summary><p><span class="answer-label">参考回答</span><br/>客户端在采集失败或字段不可用时写入的特殊值，例如-999或固定字符串。它可能通过类型校验，却不是真实业务值，应按字段契约识别。</p></details><details class="qa" data-q="版本混报怎么检查？ 把App build、SDK version、contract version绑定到run；每条事件校验其版本与当前验收构建是否匹配。不能仅检查批次整体版本字段。"><summary>10. 版本混报怎么检查？</summary><p><span class="answer-label">参考回答</span><br/>把App build、SDK version、contract version绑定到run；每条事件校验其版本与当前验收构建是否匹配。不能仅检查批次整体版本字段。</p></details><details class="qa" data-q="Mandatory和Exploratory如何分工？ Mandatory是契约要求的固定检查，由程序补全和执行；Exploratory由Agent根据Diff、历史缺陷和异常假设追加。两者分开记录，方便评估Agent带来的增量。"><summary>11. Mandatory和Exploratory如何分工？</summary><p><span class="answer-label">参考回答</span><br/>Mandatory是契约要求的固定检查，由程序补全和执行；Exploratory由Agent根据Diff、历史缺陷和异常假设追加。两者分开记录，方便评估Agent带来的增量。</p></details><details class="qa" data-q="Impact Planner输入和输出是什么？ 输入Git Diff、API Schema Diff、版本号、数据契约和历史缺陷；输出受影响组件、事件类型、测试DAG、优先级、预算和待验证假设。输出需Schema校验并受策略约束。"><summary>12. Impact Planner输入和输出是什么？</summary><p><span class="answer-label">参考回答</span><br/>输入Git Diff、API Schema Diff、版本号、数据契约和历史缺陷；输出受影响组件、事件类型、测试DAG、优先级、预算和待验证假设。输出需Schema校验并受策略约束。</p></details><details class="qa" data-q="ReAct诊断如何避免无限循环？ 设置最大诊断轮数、时间预算、工具白名单和停止条件。每轮必须提出可证伪假设，并选择能区分假设的测试；没有新增证据时停止并返回INCONCLUSIVE。"><summary>13. ReAct诊断如何避免无限循环？</summary><p><span class="answer-label">参考回答</span><br/>设置最大诊断轮数、时间预算、工具白名单和停止条件。每轮必须提出可证伪假设，并选择能区分假设的测试；没有新增证据时停止并返回INCONCLUSIVE。</p></details><details class="qa" data-q="为什么要独立预期请求清单？ 如果只看SDK上报数据本身，无法知道哪些请求应该存在。预期清单来自独立业务提交记录，作为对账基准，能识别完全缺失的事件。"><summary>14. 为什么要独立预期请求清单？</summary><p><span class="answer-label">参考回答</span><br/>如果只看SDK上报数据本身，无法知道哪些请求应该存在。预期清单来自独立业务提交记录，作为对账基准，能识别完全缺失的事件。</p></details><details class="qa" data-q="如何处理异步上报和迟到事件？ 定义观察窗口、最大延迟和迟到策略。窗口未闭合时标记WAIT_EVENTS或INCONCLUSIVE；不要过早阻断，也不能无限等待。"><summary>15. 如何处理异步上报和迟到事件？</summary><p><span class="answer-label">参考回答</span><br/>定义观察窗口、最大延迟和迟到策略。窗口未闭合时标记WAIT_EVENTS或INCONCLUSIVE；不要过早阻断，也不能无限等待。</p></details><details class="qa" data-q="如何保证设备任务不串批？ 设备租约绑定run_id、build_id、账号和轮次；采集物、截图和日志都带同一标识。超时释放租约，旧任务不能写入新批次。"><summary>16. 如何保证设备任务不串批？</summary><p><span class="answer-label">参考回答</span><br/>设备租约绑定run_id、build_id、账号和轮次；采集物、截图和日志都带同一标识。超时释放租约，旧任务不能写入新批次。</p></details><details class="qa" data-q="CI集成怎么设计？ PR触发静态检查和影响分析，测试环境运行API/SDK验收，生成报告和证据链接；初期影子模式只报告不阻断，契约稳定后再启用质量闸门。"><summary>17. CI集成怎么设计？</summary><p><span class="answer-label">参考回答</span><br/>PR触发静态检查和影响分析，测试环境运行API/SDK验收，生成报告和证据链接；初期影子模式只报告不阻断，契约稳定后再启用质量闸门。</p></details><details class="qa" data-q="为什么不直接上Appium？ Appium适合真机/UI操作，但项目当前本地原型主要验证数据契约和离线回放。真机执行是目标集成方案，需要真实设备、测试账号和环境权限后才能声称完成。"><summary>18. 为什么不直接上Appium？</summary><p><span class="answer-label">参考回答</span><br/>Appium适合真机/UI操作，但项目当前本地原型主要验证数据契约和离线回放。真机执行是目标集成方案，需要真实设备、测试账号和环境权限后才能声称完成。</p></details><details class="qa" data-q="如何设计故障注入？ 每次注入一种可控异常，记录注入ID和预期错误码；先跑基线，再跑候选和修复批次。单故障实验可定位检测能力，多故障需额外测试交互影响。"><summary>19. 如何设计故障注入？</summary><p><span class="answer-label">参考回答</span><br/>每次注入一种可控异常，记录注入ID和预期错误码；先跑基线，再跑候选和修复批次。单故障实验可定位检测能力，多故障需额外测试交互影响。</p></details><details class="qa" data-q="4类到7类代表什么？ 代表同一候选批次中覆盖的异常类别从4类扩展到7类，不是准确率提升75%，也不是生产缺陷检出率。修复批次0类异常指合成样本按同一契约复测通过。"><summary>20. 4类到7类代表什么？</summary><p><span class="answer-label">参考回答</span><br/>代表同一候选批次中覆盖的异常类别从4类扩展到7类，不是准确率提升75%，也不是生产缺陷检出率。修复批次0类异常指合成样本按同一契约复测通过。</p></details><details class="qa" data-q="如何证明Agent比脚本更好？ 同一组变更和故障样本，比较固定脚本A、一次LLM规划B、有界自主诊断C。统计新增有效检出、误阻断、定位时间、工具成本和任务完成率。"><summary>21. 如何证明Agent比脚本更好？</summary><p><span class="answer-label">参考回答</span><br/>同一组变更和故障样本，比较固定脚本A、一次LLM规划B、有界自主诊断C。统计新增有效检出、误阻断、定位时间、工具成本和任务完成率。</p></details><details class="qa" data-q="怎么处理测试环境失败？ 环境失败单独记录为FAILED_ENV或INCONCLUSIVE，不算业务缺陷，也不能算PASS。恢复后用相同构建和契约重跑，保留环境证据。"><summary>22. 怎么处理测试环境失败？</summary><p><span class="answer-label">参考回答</span><br/>环境失败单独记录为FAILED_ENV或INCONCLUSIVE，不算业务缺陷，也不能算PASS。恢复后用相同构建和契约重跑，保留环境证据。</p></details><details class="qa" data-q="如何输出可审计报告？ 记录build_id、sdk_version、contract_version、run_id、测试计划、工具输入输出引用、异常码、证据、最终判定和人工审批人；敏感信息脱敏。"><summary>23. 如何输出可审计报告？</summary><p><span class="answer-label">参考回答</span><br/>记录build_id、sdk_version、contract_version、run_id、测试计划、工具输入输出引用、异常码、证据、最终判定和人工审批人；敏感信息脱敏。</p></details><details class="qa" data-q="你具备FDE能力吗？ 可以展示需求转译、字段契约、接口边界、验收用例和跨团队问题闭环；但不把离线原型说成客户现场部署。若没有真实客户部署，就明确说明这是FDE能力映射和工程实践。"><summary>24. 你具备FDE能力吗？</summary><p><span class="answer-label">参考回答</span><br/>可以展示需求转译、字段契约、接口边界、验收用例和跨团队问题闭环；但不把离线原型说成客户现场部署。若没有真实客户部署，就明确说明这是FDE能力映射和工程实践。</p></details><details class="qa"><summary>如何从两家公司之间的需求沟通体现FDE？</summary><p><b>回答：</b>把业务方的字段需求转为技术方可执行的数据契约：字段名、类型、单位、可空性、来源、触发时机、版本、异常值、观察窗口及验收样例。按真实参与范围表述，不把沟通等同现场部署。</p><p><b>继续追问：</b>追问：口径争议如何解决？用样例和独立预期记录验证，记录双方确认与责任边界。</p></details><details class="qa"><summary>为什么不能用SDK数据自身构建expected清单？</summary><p><b>回答：</b>同一链路同时漏报会令预期与实际一起缺失，从而假通过。必须由独立业务提交记录构造预期ID，观察窗关闭后双向集合差并检测重复。</p><p><b>继续追问：</b>追问：额外未知ID？单独unexpected检测，原型不足之处纳入设计。</p></details><details class="qa"><summary>如何兼容合法重传？</summary><p><b>回答：</b>区分transport重试与业务事件；以业务幂等键和事件类型/版本定义唯一事实，保留原始到达记录以便审计。</p><p><b>继续追问：</b>追问：重复事件不同payload？标记冲突，不直接取最后一条覆盖。</p></details><details class="qa"><summary>如何防止测试任务对真实客户产生副作用？</summary><p><b>回答：</b>测试账号、环境、数据库和密钥隔离；动作白名单；真实交易操作禁止或人工审批；测试数据带run_id并提供清理策略。</p><p><b>继续追问：</b>追问：工具返回未知状态？先查询确认，不盲目重试提交。</p></details><details class="qa"><summary>Git Diff如何转为测试计划？</summary><p><b>回答：</b>先按文件和组件映射事件类型，再检索历史缺陷与契约变更，模型生成结构化测试候选；执行器补齐所有mandatory项。</p><p><b>继续追问：</b>追问：模型没有找到映射？按影响未知扩大固定回归，标记待人工确认。</p></details><details class="qa"><summary>如何评估根因定位而不是只检测异常？</summary><p><b>回答：</b>给独立故障注入定义参考根因；记录模型最初假设、实际证据、最终根因和最小复现。比较固定脚本、单次规划、自主补测的定位准确率、耗时与误阻断。</p><p><b>继续追问：</b>追问：没有根因证据？返回故障边界而非编造代码行。</p></details><details class="qa"><summary>如何避免补测不断循环？</summary><p><b>回答：</b>固定最大轮数、时间、Token、设备占用预算，每轮要求能区分至少两个假设；重复证据、无新证据或预算耗尽即停止。</p><p><b>继续追问：</b>追问：必检失败还要补测？BLOCK不撤销，补测只辅助定位。</p></details><details class="qa"><summary>设备租约与幂等设计？</summary><p><b>回答：</b>租约绑定device_id、run_id、build与过期时间；续租失败停止，fencing token禁止旧Worker写新结果；报告按run唯一。</p><p><b>继续追问：</b>追问：Worker崩溃？恢复前查设备实际状态和已提交请求，不能盲重放。</p></details><details class="qa"><summary>CI中如何处理INCONCLUSIVE？</summary><p><b>回答：</b>它不是PASS也不等价业务缺陷。默认阻止自动放行，重跑环境检查或由授权人审核。原始报告不覆盖，新run关联旧run。</p><p><b>继续追问：</b>追问：谁批准发布？有权业务/测试负责人，Agent只提供数据质量验收结论。</p></details><details class="qa"><summary>数据漂移如何检测？</summary><p><b>回答：</b>固定特征定义、参考窗和样本口径；缺失率、枚举分布、分位数及PSI等分别检测。小样本先用确定性契约和人工复查，不依靠单一PSI阈值。</p><p><b>继续追问：</b>追问：版本升级导致合法分布变？更新契约需审核并生成新基线。</p></details><details class="qa"><summary>怎样计算检出率、误阻断率和任务成功率？</summary><p><b>回答：</b>检出率以已知故障实例为分母，误阻断率以正常实例为分母；成功执行指有效PASS或BLOCK报告。模拟171/180=95%、2/100=2%、35/36=97.2%。</p><p><b>继续追问：</b>追问：4→7是何种指标？同一候选批次被发现的异常类别数，不是检出率。</p></details><details class="qa"><summary>怎样证明客户交付的效果？</summary><p><b>回答：</b>需求确认、接口契约、环境清单、UAT用例、故障复现、报告、交付和回滚都可追溯；真实交付由客户/业务验收证据支持。</p><p><b>继续追问：</b>追问：哪些是模拟？当前真机、CI、飞书、MCP为设计；原型是离线数据验收。</p></details></section></main></div><script>
+const all=(sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
+function switcher(bar,panels,attribute){
+  const buttons=all(bar+' button'), groups=all(panels);
+  function select(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attribute]===id)));groups.forEach(p=>p.hidden=p.id!==id)}
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset[attribute])));
+  if(buttons.length) select(buttons[0].dataset[attribute]);
+}
+switcher('.tabs','.figure-panel','view');switcher('.case-buttons','.caseview','case');
+all('.zoom').forEach(b=>b.onclick=()=>{const active=b.closest('figure').classList.toggle('large');b.textContent=active?'还原':'放大';b.setAttribute('aria-pressed',String(active))});
+const nodes=all('.map-node'), paths=all('.system-map [data-a]'), output=document.querySelector('.node-reading');
+function inspect(node){
+  const id=node.dataset.n, incoming=[],outgoing=[];
+  const second=output.dataset.selected===id;
+  nodes.forEach(n=>n.setAttribute('aria-pressed',String(!second&&n===node)));
+  paths.forEach(p=>{const hit=p.dataset.a===id||p.dataset.b===id;p.style.opacity=second?'':(hit?'1':'.09');p.style.strokeWidth=!second&&hit?'2.6':'';
+    if(p.dataset.a===id)outgoing.push(nodes[+p.dataset.b].querySelector('text').textContent);
+    if(p.dataset.b===id)incoming.push(nodes[+p.dataset.a].querySelector('text').textContent)});
+  output.dataset.selected=second?'':id;output.textContent=second?output.dataset.default:node.querySelector('text').textContent+'　｜　上游：'+(incoming.join('、')||'任务输入')+'　｜　下游：'+(outgoing.join('、')||'交付或复核');
+}
+nodes.forEach(n=>{n.onclick=()=>inspect(n);n.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();inspect(n)}}});
+document.querySelector('.print').onclick=()=>window.print();
+const sidebar=document.querySelector('details.toc');
+if(window.matchMedia('(max-width:890px)').matches)sidebar.open=false;
+all('.toc a').forEach(a=>a.onclick=()=>{if(window.matchMedia('(max-width:890px)').matches)sidebar.open=false});
+if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const item of entries)if(item.isIntersecting)all('.toc a').forEach(a=>a.classList.toggle('active',a.hash==='#'+item.target.id))},{rootMargin:'-8% 0px -72% 0px'});all('main>section').forEach(s=>obs.observe(s))}
+let folded=[];window.addEventListener('beforeprint',()=>{folded=all('main details').filter(d=>!d.open);folded.forEach(d=>d.open=true)});window.addEventListener('afterprint',()=>folded.forEach(d=>d.open=false));
+</script><script>function filterQA(q){q=q.toLowerCase();document.querySelectorAll('details.qa').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q))}function toggleQA(open){document.querySelectorAll('details.qa').forEach(d=>d.open=open)}</script></body></html>
