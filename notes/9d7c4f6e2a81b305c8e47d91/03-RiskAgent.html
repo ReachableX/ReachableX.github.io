@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><title>RiskAgent · 企业级数据分析与智能决策 Agent | V2 工程升级设计</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;color:#17262c;background:#f6f8f7;font:15px/1.78 "Inter","Microsoft YaHei","PingFang SC",sans-serif;--accent:#086f67;--pale:#e5f4ee;--line:#cfdfda;--ink:#123b38;--hero:#123c39}.blue{--accent:#235ba5;--pale:#eaf1fb;--line:#d1dfed;--ink:#1b3658;--hero:#152f51}.plum{--accent:#79467b;--pale:#f4edf6;--line:#e1d5e3;--ink:#49304f;--hero:#412b48}h1,h2,h3,h4,p,ul,ol,figure{margin:0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57f1c;outline-offset:3px}.topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.bar{max-width:1500px;margin:auto;display:flex;align-items:center;gap:28px;min-height:58px;padding:0 4vw}.brand{font-weight:750;white-space:nowrap;letter-spacing:.05em}.brand i{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border-radius:4px;background:var(--accent);box-shadow:inset -6px -6px #fff4}.projectnav{display:flex;align-items:stretch;gap:22px}.projectnav a{font-size:13px;text-decoration:none;color:#486065;padding:17px 0 14px;white-space:nowrap;border-bottom:3px solid transparent}.projectnav a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:bold}.bar .print{margin-left:auto;color:#425559;background:none;border:1px solid var(--line);border-radius:5px;padding:3px 13px}.layout{display:grid;grid-template-columns:200px minmax(0,1080px);align-items:start;justify-content:center;gap:35px;padding:32px 3.5vw 65px}.toc{position:sticky;top:82px;max-height:calc(100vh - 98px);overflow:auto;padding:8px 10px 12px 0}.toc a{display:block;padding:6px 9px;font-size:13px;color:#506160;text-decoration:none;border-left:2px solid #dce5e3}.toc a:hover,.toc a.active{background:var(--pale);border-color:var(--accent);color:var(--ink)}.toc summary{list-style:none;cursor:pointer;font-size:13px;font-weight:750;margin:0 0 10px 10px;color:var(--ink)}main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--hero);padding:32px 36px 29px;border-radius:12px 12px 0 0;color:#fff}.hero:after{content:"";position:absolute;inset:0 0 0 auto;width:27%;pointer-events:none;background-image:radial-gradient(circle,#fff3 1px,transparent 1px);background-size:13px 13px;mask-image:linear-gradient(90deg,transparent,#000)}.meta{font:12px/1.5 "IBM Plex Mono",Consolas,monospace;letter-spacing:.07em;color:#dbece8}.hero h1{position:relative;z-index:1;font-size:clamp(26px,3.3vw,42px);line-height:1.24;letter-spacing:-.03em;margin:12px 0}.hero p{max-width:780px;color:#e1ebe6;position:relative;z-index:1}.stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.stack span{font:12px/1.6 Consolas,"Microsoft YaHei",sans-serif;padding:2px 8px;border:1px solid #ffffff42;border-radius:4px;color:#fff}.stats{background:white;border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:repeat(3,1fr);padding:16px 8px;border-radius:0 0 12px 12px}.stat{padding:0 18px;border-left:1px solid var(--line)}.stat:first-child{border:0}.stat b{font-weight:700;font-size:24px;color:var(--ink);line-height:1.35}.stat span,.stat small{display:block}.stat span{font-weight:650}.stat small{font-size:12px;color:#56686a}.sheet,main>section{background:white;border:1px solid #dce4e1;margin:18px 0;padding:26px 32px;border-radius:10px}.sheet h2,section h2{font-size:23px;line-height:1.45;color:var(--ink);padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:15px;letter-spacing:-.02em}section h3{font-size:17px;color:var(--ink);margin:20px 0 7px}section h4{font-size:15px;color:var(--ink);margin:12px 0 4px}p+p,ul+p,table+p,ol+p,div+p{margin-top:10px}section ul,section ol{padding-left:24px;margin:10px 0}section li+li{margin-top:5px}.tabs,.case-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tabs button,.case-buttons button,.zoom{border:1px solid var(--line);border-radius:6px;background:white;padding:4px 12px;color:var(--ink);font-size:13px}.tabs button[aria-pressed=true],.case-buttons button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.diagram-scroll,.tablewrap{overflow:auto;max-width:100%}.diagram-scroll{border:1px solid var(--line);border-radius:8px;background:#fafcfb}.diagram-scroll svg{display:block;width:100%;min-width:610px;height:auto}.figure-panel figcaption{font-size:13px;color:#526863;margin-top:9px}.zoom{float:right}.caseview,.callout,blockquote{padding:15px 18px;border-left:3px solid var(--accent);background:var(--pale);margin:18px 0}.caseview p{margin:5px 0}.caseview b{color:var(--ink);margin-right:10px}blockquote{margin-left:0;margin-right:0}table{border-collapse:collapse;width:100%;margin:13px 0;font-size:14px;line-height:1.65}td,th{padding:9px 11px;border:1px solid #dce5e2;text-align:left;vertical-align:top}th{background:var(--pale);color:var(--ink)}tr:nth-child(even) td{background:#f9fbfa}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}.lane{border:1px solid var(--line);border-radius:7px;background:#f8fbfa;padding:12px}.lane h4{margin:0;color:var(--accent)}.lane ol{padding-left:19px;font-size:14px}.lane li::marker{color:var(--accent)}.callout p{margin:4px 0}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.9em;background:#edf2f0;color:#304a46;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow:auto;background:#182c30;color:#e4f2ee;border-radius:6px;padding:14px}pre code{background:none;color:inherit}.links a{display:inline-block;margin-right:14px}.foot{font-size:12px;color:#657574;margin-top:12px}.large .diagram-scroll svg{min-width:1020px}.toc details[open]>summary{margin-bottom:8px}section details{margin:9px 0;border-bottom:1px solid var(--line);padding:6px 0}section summary{cursor:pointer;color:var(--ink);font-weight:650}.mobile-only{display:none}[hidden]{display:none!important}.skip{position:absolute;left:-200vw}.skip:focus{position:fixed;left:0;z-index:10;background:white}.source-note{font-size:13px}
+@media(min-width:1500px){.layout{gap:45px}}
+@media(max-width:890px){.layout{display:block;padding:16px 3vw 32px}.toc{position:static;max-height:200px;margin-bottom:10px;padding:4px;background:white}.toc nav{display:grid;grid-template-columns:1fr 1fr}.bar{gap:17px}.projectnav{gap:13px}.hero{padding:24px}.sheet,main>section{padding:20px}.toc summary:after{content:" ▾"}}
+@media(max-width:590px){html{scroll-padding-top:100px}.bar{flex-wrap:wrap;gap:0;padding:7px 13px 0}.brand{font-size:13px}.bar .print{order:1;font-size:12px}.projectnav{order:2;width:100%;justify-content:space-between}.projectnav a{font-size:12px;padding:7px 0 5px}.hero{padding:19px}.hero p{font-size:14px}.layout{padding:10px}.stat{padding:0 8px}.stat b{font-size:19px}.stat small{font-size:11px}.stat span{font-size:12px}.sheet,main>section{padding:16px}.sheet h2,section h2{font-size:20px}.tablewrap table{min-width:565px}.tabs button{padding:4px 9px}.toc nav{grid-template-columns:1fr}.meta{font-size:11px}body{font-size:14px}}
+@media print{.topbar,.toc,.tabs,.case-buttons,.zoom,.skip{display:none!important}.layout{display:block;padding:0}.hero{padding:12px 0;background:white;color:#17262c}.hero p,.hero .meta,.hero .stack span{color:#283d3a}.sheet,main>section{border:0;padding:10px 0;margin:0}.figure-panel[hidden],.caseview[hidden]{display:block!important}.figure-panel{break-inside:avoid;margin:10px 0}.diagram-scroll,.tablewrap{overflow:visible}.diagram-scroll svg{min-width:0;width:100%}.tablewrap table{min-width:0}section h2,section h3{break-after:avoid}.hero:after{display:none}.stats{border:1px solid #ddd}.flow{display:block}.lane{break-inside:avoid;margin:6px 0}tr{break-inside:avoid}@page{margin:14mm}}
+.figure-panel>.diagram-scroll{clear:both}.diagram-scroll:focus-visible{outline-offset:2px}
+
+svg{font-family:"Microsoft YaHei","PingFang SC",sans-serif}.map-node{cursor:pointer}.map-node:focus{outline:none}.map-node:focus rect,.map-node:hover rect,.map-node[aria-pressed=true] rect{stroke-width:3;stroke-opacity:1}.node-reading{font-size:13px;color:var(--ink);margin:9px 0 7px;line-height:1.6}.figure-panel{display:flow-root}.figure-panel .zoom{margin:0 0 6px 9px}.gallery .diagram-scroll{margin:8px 0}.gallery .diagram-scroll svg{max-height:560px}.gallery p{color:#4c6365;font-size:14px}.section-note{font-size:14px;color:#516668}.references li{overflow-wrap:anywhere}dt{color:var(--ink);font-weight:700;margin-top:10px}dd{margin:3px 0 10px 0}.toc nav{padding-bottom:4px}.stats small{color:#4d5e5e}.diagram-scroll:focus{outline:2px solid var(--accent)}.viewname{font-size:15px!important;margin-top:3px!important}.caseview h3{margin:0 0 8px}main details p{margin:8px 0}.node-reading,.gallery p{overflow-wrap:anywhere}@media print{.diagram-scroll{border-color:#ccd5d4}.gallery .diagram-scroll svg{max-height:160mm}.figure-panel{break-inside:auto}.diagram-scroll{break-inside:avoid}.node-reading{display:none}section details{break-inside:avoid}}
+</style><style>
+.v2{border-color:var(--line);border-radius:12px!important}.v2 .kicker{color:var(--accent);font:700 11px/1.4 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:.12em;margin-bottom:8px}.v2 h3{margin-top:24px}.v2 table{table-layout:auto;overflow-wrap:anywhere}.v2 table th{white-space:normal}.v2 pre{font-size:12px;line-height:1.7}.v2 p{overflow-wrap:anywhere}.v2 ol,.v2 ul{margin:12px 0}.v2-diagram{padding:18px;border:1px solid var(--line);background:#f8fbfa;border-radius:10px;margin:16px 0}.layer{padding:12px;background:white;border:1px solid var(--line);border-radius:8px}.layer strong{display:block;font-size:13px;color:var(--accent);margin:0 0 8px}.layer-nodes{display:flex;gap:7px;flex-wrap:wrap}.layer-nodes span{padding:5px 9px;border-radius:5px;background:var(--pale);color:var(--ink);font-size:13px}.down{text-align:center;color:var(--accent);font-size:20px;line-height:1.3}.v2-banner{background:white;border:1px solid var(--line);border-radius:9px;padding:15px 20px;margin:15px 0;color:var(--ink)}.v2-banner strong{color:var(--accent)}.v2-banner p{font-size:14px;margin:6px 0}.demo{border:1px solid var(--line);background:#f8fbfa;border-radius:8px;padding:16px;margin:15px 0}.demo h3{margin-top:0}.demo label{display:block;font-size:13px;margin:8px 0}.demo select,.demo input{font:inherit;border:1px solid var(--line);padding:5px 9px;border-radius:5px;background:white;color:var(--ink);max-width:100%}.run-demo{background:var(--ink);color:#fff;padding:6px 16px;border:0;border-radius:5px;margin:8px 0}.demo pre{white-space:pre-wrap}.toc .v2-nav{font-weight:650;color:var(--ink)}.toc .nav-sep{display:block;padding:12px 9px 5px;font-size:11px;color:#6e7f7b;text-transform:uppercase;letter-spacing:.08em}.appendix-title{padding:16px 20px;border-top:2px solid var(--accent);margin-top:24px;color:var(--ink);background:var(--pale);border-radius:7px}.appendix-title p{font-size:13px}.source-unavailable{font-size:13px;color:#596c68}.v2 table{display:block;overflow-x:auto}.v2 table tbody{display:table-row-group}@media print{.v2 .demo .run-demo,.v2 .demo label{display:none}.v2-diagram{break-inside:avoid}.v2 table{display:table}.v2 .demo{break-inside:avoid}}</style><style>.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toolbar input,.toolbar button{font:inherit;border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:white;color:var(--ink)}.toolbar input{min-width:210px;flex:1}.qa{padding:12px!important;border:1px solid var(--line)!important;border-radius:8px}.qa summary{line-height:1.6}@media print{.toolbar{display:none}}</style><style>table{max-width:100%}pre{overflow-x:auto}img,svg{max-width:100%}@media(max-width:700px){body{overflow-wrap:anywhere}main{min-width:0}table{display:block;overflow-x:auto}}</style></head>
+<body class="teal"><a class="skip" href="#content">跳到正文</a><header class="topbar"><div class="bar"><span class="brand"><i aria-hidden="true"></i>核心项目 · V2</span><nav aria-label="三个项目" class="projectnav"><a href="index.html">总览</a><a href="06-interview.html">通用题库</a><a href="07-metrics.html">指标</a><a aria-current="page" href="03-RiskAgent.html">RiskAgent · 数据分析</a><a href="04-TestAgent.html">TestAgent · 智能验收</a><a href="05-TextEngine.html">TextEngine · 文本与特征</a></nav><button class="print" type="button">打印</button></div></header>
+<div class="layout"><details class="toc" open=""><summary>本页目录</summary><nav aria-label="本页目录"><a href="#interview-start">口述速记</a><a href="#sample-trace">请求与证据模拟</a><a href="#full-qa">专项题库（39题）</a><span class="nav-sep">V2 工程升级</span><a class="v2-nav" href="#v2-summary">项目定位与简历表达</a><a class="v2-nav" href="#v2-arch">目标系统架构：共享 Agent Harness 与业务状态机</a><a class="v2-nav" href="#v2-runtime">运行时设计：接口、记忆、权限、失败恢复</a><a class="v2-nav" href="#v2-rag">独立知识服务：完整 RAG 链路与检索评测</a><a class="v2-nav" href="#v2-proof">关键业务反例与可执行验证</a><a class="v2-nav" href="#v2-bench">生产性能与交付验收：先定义口径再压测</a><a class="v2-nav" href="#v2-simulated-metrics">模拟性能报告（非实测）</a><a class="v2-nav" href="#v2-interview">实施路线与技术面试答辩</a><span class="nav-sep">原项目证据附录</span><a href="#project-map">架构与执行路径</a><a href="#casebook">样例与证据</a><a href="#scope">业务范围与使用者</a><a href="#architecture">系统架构与模块交接</a><a href="#contracts">状态、Skills 与工具契约</a><a href="#knowledge">历史规则如何进入检索上下文</a><a href="#walkthrough">业务走读：从周报变化追到逐笔决策</a><a href="#evaluation">评测与发布：同题比较，沿轨迹修复</a><a href="#readiness">生产价值、故障处置与验收</a><a href="#interview">简历 STAR 与面试追问</a><a href="#sources">模板对照与复核材料</a></nav></details><main id="content"><header class="hero"><div class="meta">V2 / AGENT SYSTEMS　·　原项目 2026.03—2026.10</div><h1>RiskAgent · 企业级数据分析与智能决策 Agent</h1><p>以海外信贷复盘为场景，扩展共享 Agent Harness、版本化知识服务、可追溯分析与生产验收。</p><div class="stack"><span>LangGraph</span><span>Wiki + RAG</span><span>MySQL / MongoDB</span><span>Langfuse</span></div></header><div class="stats"><div class="stat"><b>3 类</b><span>业务交付</span><small>周报 · 归因 · 回放</small></div><div class="stat"><b>420 笔</b><span>合成订单回放</span><small>按订单核对额度差异</small></div><div class="stat"><b>180 条</b><span>简历中的回归用例</span><small>规则问答 · 归因 · 回放</small></div></div><div class="v2-banner"><strong>阅读说明：原有证据 + 目标架构</strong><p>前半部分为 V2 新增工程方案、建议指标与面试路径；后半部分完整保留原始项目走读和实验记录。新增技术、目标指标和上线能力均未声称完成。浏览器验证台可离线运行局部逻辑，不能替代真实后端、模型或生产压测。</p></div><section id="interview-start" class="v2"><div class="kicker">求职复习入口 · 2026.12.08</div><h2>先讲清项目，再深入技术细节</h2><p><strong>30秒：</strong>海外信贷复盘中的多步骤分析Agent，把规则检索、数据查询、归因回放与证据审查串起来，解决历史规则错配和错误归因。</p><p><strong>90秒：</strong>先说经营周报与追问的区别；再说LangGraph状态绑定市场、时点、快照；RAG提供适用条款；SQL和Python确定性计算；最后用合成双周样例解释14%→22%以及5.4/2.6个百分点贡献，并区分回放额度与实际收益。</p><p><strong>5分钟结构：</strong>0–45秒讲业务；45–100秒画主控和三个业务节点；100–160秒讲历史规则与订单事件；160–220秒走读归因及420笔合成回放；220–270秒讲评测/Trace；270–300秒讲部署设计与边界。</p><p><a href="#full-qa">进入专项题库（39题）</a> · <a href="#v2-simulated-metrics">模拟性能指标</a> · <a href="#project-map">原始架构图</a></p><p class="foot">原始V2详解完整保留；目标架构、演练数据与已有材料记录分开。面试时按实际参与范围调整第一人称。</p></section><section class="v2" id="v2-summary"><div class="kicker">V2 / 工程设计与验收</div><h2>项目定位与简历表达</h2><p><strong>RiskAgent · 企业级数据分析与智能决策 Agent 平台</strong>（海外信贷风控为落地场景）</p>
+<p><strong>项目时间：</strong> 原项目 2026.03—2026.10；本 V2 为后续工程升级设计，不回填历史工期。<br/>
+<strong>已有技术口径：</strong> Python、FastAPI、LangGraph、Wiki + RAG、MongoDB、MySQL、Milvus、Langfuse、LLM-as-a-Judge。<br/>
+<strong>V2 待落地：</strong> PostgreSQL Checkpointer、Redis、MinIO、MCP、异步 Worker、多模型路由、SSE、容器部署与压测。</p>
+<p><strong>项目描述（当前可据原材料表述）：</strong> 面向跨市场信贷复盘，参与构建具备知识取证、指标归因和策略回放能力的多智能体平台。以统一快照、规则版本和证据引用约束自然语言分析，构建确定性断言与模型裁判结合的版本回归机制。</p>
+<table>
+<thead>
+<tr>
+<th>核心职责</th>
+<th>简历可用表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 编排</td>
+<td>基于 LangGraph 将用户假设、已确认范围和策略参数分离，按依赖编排检索、取数、归因与回放 Skills。</td>
+</tr>
+<tr>
+<td>时态 RAG</td>
+<td>按市场、生效期与权限过滤规则，结合关键词、向量检索和段落重排获取条款及例外。</td>
+</tr>
+<tr>
+<td>数据一致性</td>
+<td>绑定观察时点和数据快照，按历史决策事件进行只读取数，原策略对账后隔离回放。</td>
+</tr>
+<tr>
+<td>评测与观测</td>
+<td>采用成对反例、硬约束断言及 LLM-as-a-Judge，结合 Langfuse 定位首个失真节点。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原材料成果：</strong> 简历统计 180 条用例、8 次候选评审、3 次关键退化、核心用例人工复核 6→1.5 人时；420 笔为合成订单回放。源代码、完整日志和生产压测未随 HTML 提供，不能重新独立核验全部指标。</p>
+<blockquote>
+<p>设计优势是“证据驱动的数据分析”而非更换业务名称。生产升级完成后，再补充模型路由、SSE、恢复成功率、延迟和成本实测到简历。</p>
+</blockquote>
+</section><section class="v2" id="v2-arch"><div class="kicker">V2 / 工程设计与验收</div><h2>目标系统架构：共享 Agent Harness 与业务状态机</h2><div aria-label="目标架构分层图" class="v2-diagram" role="img"><div class="layer"><strong>接入层</strong><div class="layer-nodes"><span>Web / IM / API</span><span>JWT + RBAC</span><span>SSE / Task API</span></div></div><div class="down">↓</div><div class="layer"><strong>运行底座 · Harness</strong><div class="layer-nodes"><span>会话与任务状态</span><span>模型路由与预算</span><span>Checkpoint / HitL</span><span>事件与审计</span></div></div><div class="down">↓</div><div class="layer"><strong>业务编排 · LangGraph</strong><div class="layer-nodes"><span>Planner / Supervisor</span><span>知识取证 Agent</span><span>数据归因 Agent</span><span>策略回放 Agent</span><span>证据审查 / Writer</span></div></div><div class="down">↓</div><div class="layer"><strong>能力与数据</strong><div class="layer-nodes"><span>版本化 RAG / Milvus</span><span>SQL / Mongo 只读工具</span><span>归因 / 回放 Skills</span><span>MCP 工具适配器</span></div></div><div class="down">↓</div><div class="layer"><strong>基础设施与发布</strong><div class="layer-nodes"><span>PostgreSQL / Redis</span><span>MinIO / Worker</span><span>Langfuse / 指标告警</span><span>CI 回归 / 影子验证</span></div></div></div>
+<p><strong>架构决策：</strong> LangGraph 负责业务依赖与循环边界；Harness 负责通用运行治理；MCP 只是工具协议适配而不是新的业务调度器。确定性计算不交给 LLM，查询分析与真实策略修改严格分离。</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>模块职责与选型理由</th>
+<th>关键取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>FastAPI 鉴权、任务创建、SSE 事件流、查询/取消任务</td>
+<td>断开 SSE 不自动终止后台任务；恢复依赖持久化事件序号</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>ModelGateway、ToolRegistry、StateStore、BudgetGuard、AuditSink</td>
+<td>公用权限、计费、重试与追踪；业务节点不重复实现</td>
+</tr>
+<tr>
+<td>编排</td>
+<td>Supervisor 调度知识、归因、回放、审查节点；纯公式用普通节点</td>
+<td>可独立求解的节点并行，依赖证据的节点串行；不让多个 Agent 无限制互聊</td>
+</tr>
+<tr>
+<td>数据与知识</td>
+<td>MySQL/Mongo 只读访问，Milvus 向量召回，规则版本与权限索引</td>
+<td>查询必须绑定快照、粒度和资源预算；索引和原文原子切换</td>
+</tr>
+<tr>
+<td>持久化</td>
+<td>PostgreSQL 保存任务/检查点/发布信息，Redis 做短期缓存及限流，MinIO 保存脱敏产物</td>
+<td>Redis 不承担唯一事实存储；权限变化失效缓存</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>API、Worker、知识索引、数据服务分离；先 Compose 后按负载扩容</td>
+<td>避免在同步请求内执行耗时回放；外部模型受配额限制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>节点拓扑：</strong> authenticate → normalize → plan → scope_check → retrieve_rules / fetch_metrics → verify_snapshot → attribute → evidence_check → optional replay → validate_report → publish。若缺参数则 interrupt，若无充分证据则返回 PARTIAL；修正计划最多 2 次（设计初值），超限转人工。</p>
+</section><section class="v2" id="v2-runtime"><div class="kicker">V2 / 工程设计与验收</div><h2>运行时设计：接口、记忆、权限、失败恢复</h2><h3>服务契约（目标设计）</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>输入 / 输出</th>
+<th>关键语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST /v1/tasks</td>
+<td>query, thread_id, scope, client_request_id → task_id</td>
+<td>JWT 绑定 tenant/role，幂等键按租户去重</td>
+</tr>
+<tr>
+<td>GET /v1/tasks/{id}</td>
+<td>task 状态、artifact_refs、错误分类</td>
+<td>服务端按授权查询，不允许凭 task_id 越权</td>
+</tr>
+<tr>
+<td>GET /v1/tasks/{id}/events</td>
+<td>SSE: seq, type, node, progress, payload_ref</td>
+<td>支持 Last-Event-ID；事件重放与前端去重</td>
+</tr>
+<tr>
+<td>POST /v1/tasks/{id}/resume</td>
+<td>checkpoint_version, confirmed_inputs</td>
+<td>乐观锁；只允许 WAITING_INPUT / APPROVAL 状态恢复</td>
+</tr>
+<tr>
+<td>POST /v1/tasks/{id}/cancel</td>
+<td>cancel reason</td>
+<td>协作式取消，禁止启动新工具；长查询受超时控制</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># 状态结构示意，非已部署代码
+class AnalysisState(TypedDict):
+    tenant_id: str
+    thread_id: str
+    run_id: str
+    acl_fingerprint: str
+    snapshot_id: str
+    rule_version: str
+    scope: dict
+    hypotheses: list
+    evidence_refs: list
+    plan: list
+    completed: dict
+    budget: dict
+    status: str
+</code></pre>
+<p>状态转移：CREATED → QUEUED → RUNNING → WAITING_INPUT / WAITING_APPROVAL → RUNNING → SUCCEEDED / PARTIAL / FAILED / CANCELLED。Worker 用租约和 fencing token 防止双执行；工具调用键由 task_id、节点、参数哈希及快照组成。外部调用只有确认结果后才提交检查点。恢复时重验 ACL、版本及租约；原快照不可用则暂停而非偷偷换成当前数据。</p>
+<h3>上下文与多模型策略</h3>
+<ul>
+<li>工作记忆：当前市场、观察日、证据和待确认参数；长明细放产物库，只传引用与受控摘要。历史对话摘要保留证据 ID，不以摘要代替数据。</li>
+<li>持久记忆：用户明确确认的偏好（如报告格式）；不将业务敏感数据和临时假设跨租户持久化。已审核知识进入独立版本化 RAG。</li>
+<li>模型网关：结构化规划优先低成本模型；复杂证据解释按评测路由到强模型；429/5xx 可有界重试并切备用模型，格式错误仅允许有限修复。超时、Token 和调用轮数逐任务计费；最终报告可降级为确定性数据表。</li>
+<li>工具授权：只允许注册工具及 JSON Schema；服务端补入 tenant、snapshot_id 等可信字段，模型不可自行指定连接凭证。SQL 优先模板/AST 校验，限制表、列、查询时长和扫描行数；只读账号兜底。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>故障注入</th>
+<th>期望行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取数后 Worker 被杀</td>
+<td>从最后提交检查点恢复，保持原快照，不重复发布报告</td>
+</tr>
+<tr>
+<td>模型超时、格式错误</td>
+<td>限次重试/降级，结构化事实仍可交付</td>
+</tr>
+<tr>
+<td>跨市场/租户相同 query</td>
+<td>禁止复用对方缓存、任务、引文及明细</td>
+</tr>
+<tr>
+<td>用户撤权或快照被清理</td>
+<td>恢复时拒绝继续；保留已脱敏审计</td>
+</tr>
+<tr>
+<td>用户补充新阈值</td>
+<td>只使候选回放依赖失效，不重算无关周报</td>
+</tr>
+</tbody>
+</table>
+</section><section class="v2" id="v2-rag"><div class="kicker">V2 / 工程设计与验收</div><h2>独立知识服务：完整 RAG 链路与检索评测</h2><p>这一模块可以独立部署为 Knowledge API，并在完成单独的真实开发和验收后作为第三个 Agent 方向作品；不需要杜撰新的公司项目。</p>
+<h3>离线知识工程</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入 → 产物</th>
+<th>失败处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档接入</td>
+<td>Wiki、PDF、HTML、表格 → source_id、checksum、ACL</td>
+<td>隔离损坏文档和重复版本；PDF 用解析/OCR 按需处理，不默认全量 OCR</td>
+</tr>
+<tr>
+<td>结构抽取</td>
+<td>章节、表格、页码、例外条款 → parent_id、chunk_id</td>
+<td>表头和条款的适用范围随分块保留</td>
+</tr>
+<tr>
+<td>版本化索引</td>
+<td>向量 BGE-M3 候选 + BM25、Milvus metadata</td>
+<td>建 staging index；新旧索引对账后切 alias；保留回滚快照</td>
+</tr>
+<tr>
+<td>更新</td>
+<td>内容哈希差异、删除 tombstone、生效区间</td>
+<td>文档废止不等于删除历史；ACL 撤回立即阻断</td>
+</tr>
+</tbody>
+</table>
+<h3>在线检索和证据路由</h3>
+<ol>
+<li>意图识别：定义查询、跨规则比较、指标归因、历史事件核验。只有需要多证据的查询才拆分，不为简单问题强制调用多个模型。</li>
+<li>先根据服务端授权、市场、产品、业务生效日期和知识版本过滤候选；版本缺失或冲突则返回不足。</li>
+<li>BM25 与 dense 并行 Top-K，采用 RRF 融合；交叉编码器重排候选段落，父子块补齐例外；按 token budget 拼装。</li>
+<li>生成输出包含 claim_id、source_id、chunk_id、effective_at 和数据 artifact_ref。规则适用性由程序核验；无证据断言拒绝发布。</li>
+<li>证据不足时按缺项回查规则或决策事件，最多 2 轮；不以提高置信度为理由跨权限搜索。</li>
+</ol>
+<p><strong>缓存键：</strong> tenant + ACL fingerprint + index version + effective_at + normalized query + retrieval config hash。历史统计缓存额外绑定 snapshot_id 与业务时区。发布新版本时切命名空间，不能仅靠 TTL。</p>
+<table>
+<thead>
+<tr>
+<th>评测层</th>
+<th>实验与指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检索</td>
+<td>冻结 100 条专家标注题（建议起步），BM25 / Dense / Hybrid / Hybrid+Rerank 同题比较 Recall@5、MRR、例外条款召回率</td>
+</tr>
+<tr>
+<td>时态</td>
+<td>同问句切换有效期、权限、灰度范围；统计错误版本引用、越权命中</td>
+</tr>
+<tr>
+<td>生成</td>
+<td>对照必要断言与来源，测 grounded claim precision、关键漏答率、拒答准确率；RAGAS 可辅助但不能替代人工</td>
+</tr>
+<tr>
+<td>运行</td>
+<td>冷/热缓存分开测 P95、检索与重排耗时、token、索引更新延迟</td>
+</tr>
+</tbody>
+</table>
+<p>不直接复用 FinAdvisor 的 5 万研报、20 万 FAQ 或合规通过率。以同题消融和实际可复算的时态错误为优势。</p>
+</section><section class="v2" id="v2-proof"><div class="kicker">V2 / 工程设计与验收</div><h2>关键业务反例与可执行验证</h2><div class="demo"><h3>可操作的浏览器验证台</h3><p>复现原始双周例子，并切换“实际命中”和“最新配置”。检查归因是否守住历史数据边界；本示例使用合成数据。</p><label>第二期自然渠道逾期笔数 <input id="risk-n" max="50" min="0" type="number" value="7"/></label><label>当前配置下 v2 客户数 <select id="risk-current"><option>4</option><option>0</option></select></label><label>历史审批 v2 实际命中 <select id="risk-history"><option>1</option><option>0</option><option>4</option></select></label><button class="run-demo" onclick="runV2()" type="button">运行对照</button><pre aria-live="polite" id="v2-output">选择条件后运行。结果来自本页 JavaScript，不调用模型或生产系统。</pre><p class="foot">仅验证局部确定性逻辑；不能外推整个 Agent 的正确率或线上性能。</p></div><script>function riskCalc(n,current,history){if(!Number.isInteger(n)||n<0||n>50)throw Error('逾期笔数必须为0至50的整数');const s0=[.8,.2],s1=[.5,.5],r0=[.1,.3],r1=[n/50,.3];const sum=(a)=>a.reduce((x,y)=>x+y,0);const structure=sum(s0.map((s,i)=>(s1[i]-s)*(r0[i]+r1[i])/2));const within=sum(s0.map((s,i)=>(r1[i]-r0[i])*(s+s1[i])/2));const delta=sum(s1.map((s,i)=>s*r1[i]))-sum(s0.map((s,i)=>s*r0[i]));return {structure,within,delta,current,history,balanced:Math.abs(structure+within-delta)<1e-10}}function runV2(){try{const x=riskCalc(Number(document.getElementById('risk-n').value),Number(document.getElementById('risk-current').value),Number(document.getElementById('risk-history').value));const pp=v=>(v*100).toFixed(2)+' pp';document.getElementById('v2-output').textContent=`结构贡献：${pp(x.structure)}\n组内贡献：${pp(x.within)}\n整体变化：${pp(x.delta)}\n分解对账：${x.balanced?'PASS':'FAIL'}\n错误关联最新配置：${x.current} 笔\n正确读取历史事件：${x.history} 笔\n注意：实际命中与因果影响不是同一概念。没有其他证据时，不宣称新策略造成逾期变化。`.replaceAll('\\n','\n')}catch(e){document.getElementById('v2-output').textContent=e.message}}</script>
+<p><strong>面试时应保留的三个难点：</strong> 同口径分解能加回总变化；当前客户配置和历史审批事件不是同一事实；策略回放只能回答可重算的决策/敞口影响，不能把拒绝样本的未知还款结果当成收益。下方原始证据附录保留了完整的 420 笔回放汇总及裁判失败记录。</p>
+<h3>裁判改进实验</h3>
+<p>把报告拆成结构化断言（metric, period, direction, magnitude, claim_type, evidence_refs）。数值和方向先程序复算；因果类要求明确证据类型，资料缺失则标记 unsupported。LLM Judge 只判断开放语义与引用是否支持断言，置信冲突交专家。用人工金标准校准 Judge precision/recall；不得用候选模型自评代替专家标注。对 7 类已有注入错误扩展多故障、合法换序、证据不足、越权四类；按冻结版本做成对回归，关键断言任一失败阻断发布。</p>
+</section><section class="v2" id="v2-bench"><div class="kicker">V2 / 工程设计与验收</div><h2>生产性能与交付验收：先定义口径再压测</h2><p>以下是建议验收门槛，不是现有生产结果。先固定环境、数据量、模型版本、Token 配额、连接池与缓存状态，记录每次 run_id；目标应在预实验后与业务方调整。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>测量方法 / 初始目标</th>
+<th>现有证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务任务成功率</td>
+<td>规则、归因、回放分别统计完整交付且通过硬断言 / 全部任务；目标 ≥95% 非关键样本，关键错误 0</td>
+<td>原材料仅有局部轨迹及评审统计</td>
+</tr>
+<tr>
+<td>首事件 / 首 Token</td>
+<td>SSE 首进度事件 P95 ≤1s；首自然语言 token 独立统计，不混用</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>端到端 P95</td>
+<td>轻量问答、归因、回放分桶，回放按订单规模单独报告</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>任务并发</td>
+<td>1/10/50 并发，固定 15 min 稳态；报告吞吐 tasks/s、排队、错误、限流</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>模型 input/output tokens、embedding、重试、费用 / 成功任务；比较路由前后同题质量</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>每类至少 30 次受控中断；记录恢复成功率、重复产物、恢复时间</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>跨租户、越权 SQL、缓存错误命中及 PII 泄漏的关键用例均不允许通过</td>
+<td>待测</td>
+</tr>
+</tbody>
+</table>
+<p><strong>部署与可观测：</strong> Docker Compose 起 API/Worker/PostgreSQL/Redis/Milvus，生产再按实际负载选托管组件。CI 运行单元、契约、快照集成和评测；候选镜像影子执行同一快照，发布后分批扩大市场。Prometheus 记录请求、队列长度、耗时、工具错误；Langfuse 关联 run_id、模型、检索版本及脱敏输入。日志保留期限与数据访问按组织制度设置。</p>
+<p><strong>发布闸门：</strong> 关键断言、ACL、历史对账和幂等全部通过；比较 P95、质量和成本是否落入批准预算，任何关键退化回退模型/Prompt/知识索引/代码版本组合，不能只回退模型。</p>
+</section><section class="v2" id="v2-simulated-metrics"><div class="kicker">V2.1 / 假设数据 · 非实测</div><h2>模拟性能报告与量化目标</h2><div class="callout"><p><strong>数据状态：手工构造的情景示例，未运行压测，也未部署验证。</strong></p><p>本节全部性能数值、样本计数和基线对照均为假设，用于明确测量口径与后续验收目标，不是已有实验、生产 SLA 或简历已完成成果。原材料的实验结果保留原口径。</p></div><h3>模拟条件</h3><p>假设环境：API/Worker 8 vCPU、16 GiB，外部 LLM API（模型版本与服务商待选定），PostgreSQL/Redis/Milvus 独立服务；合成负载 1/10/50 个并发会话，每档稳定运行 15 分钟，主报告档为 10 并发；规则问答、归因、回放各 1/3，回放每任务固定 420 笔订单。混合缓存命中假设 40%，不代表真实用户流量。</p><h3>模拟结果（均为假设）</h3><div class="tablewrap"><table><thead><tr><th>指标</th><th>模拟值</th><th>统计口径</th></tr></thead><tbody><tr><td>SSE 首进度事件 P95</td><td>0.25 s</td><td>所有任务；收到请求至首个进度事件，不是首 Token</td></tr><tr><td>首自然语言 Token P95</td><td>1.8 s</td><td>轻量规则问答子集；归因、回放须另测</td></tr><tr><td>完整任务 P95</td><td>6 / 18 / 35 s</td><td>规则问答 / 指标归因 / 策略回放，含排队与工具调用</td></tr><tr><td>并发与吞吐</td><td>10 并发；600 次/15 min；0.67 tasks/s</td><td>提交并结算的任务含失败；成功 582/600，成功吞吐 0.65 tasks/s</td></tr><tr><td>高负载参考</td><td>50 并发；1,800 次/15 min；2.00 tasks/s</td><td>压力情景，假设综合 P95 55 s；不代表通过容量验收</td></tr><tr><td>任务成功率</td><td>97.0%（582/600）</td><td>完整交付且业务硬断言通过；关键错误需单独统计</td></tr><tr><td>平均模型 Token</td><td>4,500 input + 800 output</td><td>每提交任务所有模型调用合计，含重试；不含 embedding</td></tr><tr><td>模型费用 / 成功任务</td><td>约 ¥0.016</td><td>假设计价 ¥2 / ¥8 每百万输入 / 输出 token：600×0.0154÷582；不含其他基础设施费用</td></tr><tr><td>故障恢复成功率</td><td>96.7%（87/90）</td><td>模型超时、Worker 重启、工具暂时不可用各 30 次；恢复须通过硬断言与幂等检查</td></tr><tr><td>重复交付</td><td>0/90（假设）</td><td>仅限该故障注入情景，不代表生产零重复</td></tr></tbody></table></div><h3>优化前后情景对照（非实际 A/B 实验）</h3><div class="tablewrap"><table><thead><tr><th>指标</th><th>假设基线</th><th>假设候选</th><th>计算说明</th></tr></thead><tbody><tr><td>平均模型 Token / 提交任务</td><td>7,000 + 1,200</td><td>4,500 + 800</td><td>假设减少 35.4%（总 Token）</td></tr><tr><td>模型费用 / 提交任务</td><td>¥0.0236</td><td>¥0.0154</td><td>假设减少 34.7%（同计价）</td></tr></tbody></table></div><h3>转为实测的条件</h3><p>实测时必须固定模型、数据快照、任务配比与质量门槛，才可比较缓存、路由和并行优化；任何越权或历史时点错误都应阻断发布。首进度事件与首 Token 不可混写。</p><h3>简历可用的目标表述（不可写为已实现结果）</h3><p>待验证目标：在 10 并发混合任务场景下，以首进度事件 P95 0.25 s、0.67 tasks/s、任务成功率 97% 和故障恢复率 96.7% 为初始情景参考，并对模型路由前后 Token 成本做同题对照。</p></section>
+<section class="v2" id="v2-interview"><div class="kicker">V2 / 工程设计与验收</div><h2>实施路线与技术面试答辩</h2><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>最小交付物</th>
+<th>完成判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 业务底座</td>
+<td>可启动的 API、三类 Skills、LangGraph 状态图、冻结数据</td>
+<td>原始三类业务用例复现，证据可回查</td>
+</tr>
+<tr>
+<td>P0 Harness</td>
+<td>PostgreSQL 检查点、SSE、RBAC、模型路由</td>
+<td>中断恢复与租户隔离测试通过</td>
+</tr>
+<tr>
+<td>P1 Knowledge</td>
+<td>独立 RAG API、增量发布、四组召回消融</td>
+<td>版本、例外及权限评测通过</td>
+</tr>
+<tr>
+<td>P1 评测与运维</td>
+<td>CI、故障注入、压测原始日志和报告</td>
+<td>每项指标有分母、条件、commit id 和可复现命令</td>
+</tr>
+<tr>
+<td>P2 试点</td>
+<td>真实授权数据、专家签字及受控上线</td>
+<td>达成业务批准的 SLO 与安全指标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>面试 90 秒主线：</strong> 先说明错误归因的风险和同一快照，再用周报→归因→回放说明状态依赖，然后解释为什么把数值计算交给确定性工具；最后展示裁判误放反例和回归机制。生产架构属于 V2 时，要说清哪些是设计、哪些是已实现。</p>
+<table>
+<thead>
+<tr>
+<th>追问</th>
+<th>高质量回答应展示什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>为什么不用单 Agent/普通工作流？</td>
+<td>固定周报不用 LLM，跨证据追问才动态选择；以单 Agent 同题作基线，衡量质量、成本、延迟</td>
+</tr>
+<tr>
+<td>LangGraph resume 会不会重复调用？</td>
+<td>Checkpoint、工具幂等键、结果持久化、租约与恢复时权限重验；外部副作用不能保证天然 exactly-once</td>
+</tr>
+<tr>
+<td>多模型如何选？</td>
+<td>固定 eval set 选 Pareto 前沿，成本/质量阈值；失败降级不跳过业务硬约束</td>
+</tr>
+<tr>
+<td>如何评估 Text-to-SQL？</td>
+<td>比较语义正确性、快照、分母、权限和结果集；SQL 能运行不代表业务正确</td>
+</tr>
+<tr>
+<td>为什么不用 A2A？</td>
+<td>同一运行时内直接状态图更简单；只有独立部署和跨团队服务协作需求才采用协议</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对照模板的差异：</strong> FinAdvisor 更完整地展示知识 ETL 与检索性能；FinAgent 更完整地展示状态、记忆、工具和服务；V2 补齐这些模块，保留本项目独有的时点一致性与证据评测。真正超越要靠实现和测试，不以节点数或虚构用户量判断。</p>
+</section><div class="appendix-title"><h2>原始项目详解与实验依据</h2><p>RiskAgent 风控分析与评测多智能体平台 · 保留原始架构图、样例、数字及适用边界。以下章节中的生产接入设计仍属于设计。</p></div><section id="project-map"><h2>架构与执行路径</h2><p>策略人员可以单查口径，也可以从周报追到归因、再追加候选策略回放。版本评测独立触发，复用同一组业务证据。</p><div aria-label="架构视图" class="tabs"><button aria-controls="overview-map" data-view="overview-map" type="button">系统全图</button><button aria-controls="sequence-map" data-view="sequence-map" type="button">执行时序</button><button aria-controls="details-map" data-view="details-map" type="button">模块细图</button></div><figure class="figure-panel" id="overview-map"><button aria-pressed="false" class="zoom" type="button">放大</button><h3 class="viewname">系统全图</h3><div class="diagram-scroll" tabindex="0"><svg aria-label="系统架构，可点选模块查看直接依赖" class="system-map" role="group" viewbox="0 0 900 425" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tip" markerheight="7" markerunits="userSpaceOnUse" markerwidth="7" orient="auto" refx="6.5" refy="3.5"><path d="M0 0 L7 3.5 L0 7 z" fill="#13766b"></path></marker></defs><rect fill="#e6f3ee" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="14"></rect><text fill="#13766b" font-size="14" font-weight="700" text-anchor="start" x="22" y="59">任务入口</text><rect fill="#e6f3ee" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="118"></rect><text fill="#13766b" font-size="14" font-weight="700" text-anchor="start" x="22" y="163">知识与取数</text><rect fill="#e6f3ee" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="222"></rect><text fill="#13766b" font-size="14" font-weight="700" text-anchor="start" x="22" y="267">分析执行</text><rect fill="#e6f3ee" fill-opacity=".56" height="80" rx="9" width="882" x="8" y="326"></rect><text fill="#13766b" font-size="14" font-weight="700" text-anchor="start" x="22" y="371">质量与交付</text><path d="M342 54.0 H378" data-a="0" data-b="1" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M602 54.0 H638" data-a="1" data-b="2" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M475.0 80 V92 H231.0 V130" data-a="1" data-b="3" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M342 158.0 H378" data-a="3" data-b="4" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M767.0 80 V113 H767.0 V130" data-a="2" data-b="5" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M602 158.0 H638" data-a="4" data-b="5" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M735.0 184 V217 H247.0 V234" data-a="5" data-b="6" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M751.0 184 V196 H507.0 V234" data-a="5" data-b="7" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M767.0 184 V203 H767.0 V234" data-a="5" data-b="8" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M342 262.0 H378" data-a="6" data-b="7" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M602 262.0 H638" data-a="7" data-b="8" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M215.0 288 V321 H215.0 V338" data-a="6" data-b="9" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M475.0 288 V300 H231.0 V338" data-a="7" data-b="9" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M735.0 288 V307 H247.0 V338" data-a="8" data-b="9" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><path d="M215.0 184 V196 H99 V328 H215.0 V338" data-a="3" data-b="9" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M342 366.0 H378" data-a="9" data-b="10" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-dasharray="4 4" stroke-width="1.55"></path><path d="M602 366.0 H638" data-a="10" data-b="11" fill="none" marker-end="url(#tip)" opacity=".54" stroke="#13766b" stroke-width="1.55"></path><g aria-label="策略请求，查看连接" class="map-node" data-n="0" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="120" y="28"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="50">策略请求</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="69">市场、客群、观察日</text></g><g aria-label="任务规划，查看连接" class="map-node" data-n="1" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="380" y="28"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="50">任务规划</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="69">把假设与已确认条件分开</text></g><g aria-label="运行状态，查看连接" class="map-node" data-n="2" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="640" y="28"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="50">运行状态</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="69">快照引用、权限与检查点</text></g><g aria-label="版本化 Wiki，查看连接" class="map-node" data-n="3" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="120" y="132"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="154">版本化 Wiki</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="173">市场、生效期、例外条款</text></g><g aria-label="语义查询计划，查看连接" class="map-node" data-n="4" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="380" y="132"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="154">语义查询计划</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="173">字段时点、粒度、关联关系</text></g><g aria-label="受控数据工具，查看连接" class="map-node" data-n="5" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="640" y="132"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="154">受控数据工具</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="173">只读记录、基线与逐笔证据</text></g><g aria-label="周报与异常切片，查看连接" class="map-node" data-n="6" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="120" y="236"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="258">周报与异常切片</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="277">先确定变化发生的环节</text></g><g aria-label="候选原因核验，查看连接" class="map-node" data-n="7" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="380" y="236"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="258">候选原因核验</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="277">比对发布范围和实际命中</text></g><g aria-label="隔离策略回放，查看连接" class="map-node" data-n="8" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="640" y="236"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="258">隔离策略回放</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="277">原策略对账后调整单一参数</text></g><g aria-label="证据报告，查看连接" class="map-node" data-n="9" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="120" y="340"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="231.0" y="362">证据报告</text><text fill="#455d62" font-size="11" text-anchor="middle" x="231.0" y="381">条款、分组、待查项</text></g><g aria-label="同题新旧回归，查看连接" class="map-node" data-n="10" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="380" y="340"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="491.0" y="362">同题新旧回归</text><text fill="#455d62" font-size="11" text-anchor="middle" x="491.0" y="381">硬断言与模型裁判</text></g><g aria-label="人工评审与修复，查看连接" class="map-node" data-n="11" role="button" tabindex="0"><rect fill="white" height="52" rx="6" stroke="#13766b" stroke-opacity=".65" width="222" x="640" y="340"></rect><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="751.0" y="362">人工评审与修复</text><text fill="#455d62" font-size="11" text-anchor="middle" x="751.0" y="381">Langfuse 追到首错节点</text></g></svg></div><p aria-live="polite" class="node-reading" data-default="点选模块可查看直接上下游。实线表示依赖或交付，虚线表示按条件触发。">点选模块可查看直接上下游。实线表示依赖或交付，虚线表示按条件触发。</p><figcaption>分析执行中的候选原因核验和策略回放由证据及用户参数触发；图的下部表示离线评审与修复反馈。</figcaption></figure><figure class="figure-panel" id="sequence-map"><button aria-pressed="false" class="zoom" type="button">放大</button><h3 class="viewname">一次任务的执行时序</h3><div class="diagram-scroll" tabindex="0"><svg aria-label="一次请求的时序图" role="img" viewbox="0 0 890 498" xmlns="http://www.w3.org/2000/svg"><defs><marker id="seq-tip" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0 L7 3.5 L0 7 z" fill="#13766b"></path></marker></defs><rect fill="#e6f3ee" height="37" rx="5" stroke="#13766b" width="132" x="31" y="12"></rect><path d="M97 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="97" y="36">策略人员</text><rect fill="#e6f3ee" height="37" rx="5" stroke="#13766b" width="132" x="204" y="12"></rect><path d="M270 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="270" y="36">任务编排</text><rect fill="#e6f3ee" height="37" rx="5" stroke="#13766b" width="132" x="377" y="12"></rect><path d="M443 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="443" y="36">知识与取数</text><rect fill="#e6f3ee" height="37" rx="5" stroke="#13766b" width="132" x="550" y="12"></rect><path d="M616 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="616" y="36">分析工具</text><rect fill="#e6f3ee" height="37" rx="5" stroke="#13766b" width="132" x="723" y="12"></rect><path d="M789 50 V486" stroke="#b6c5c1" stroke-dasharray="4 4"></path><text fill="#13766b" font-size="15" font-weight="700" text-anchor="middle" x="789" y="36">回放 / 评审</text><path d="M101 88 H265" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="218.8" x="74.1" y="60"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="183.5" y="76">提出周报、归因与调阈值的复合请求</text><path d="M274 140 H438" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="218.8" x="247.1" y="112"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="356.5" y="128">绑定市场、观察日、有效规则和权限</text><path d="M447 192 H611" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="180.4" x="439.3" y="164"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="529.5" y="180">传入可比批次及订单决策事件</text><path d="M612 244 H275" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="231.60000000000002" x="327.2" y="216"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="443.0" y="232">返回分组贡献、实际命中、未证实假设</text><path d="M266 296 H102" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="218.8" x="74.1" y="268"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="183.5" y="284">先交付周报；只追问缺失的候选阈值</text><path d="M101 348 H265" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="167.60000000000002" x="99.69999999999999" y="320"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="183.5" y="336">补充阈值，复用原样本快照</text><path d="M274 400 H784" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="282.8" x="388.1" y="372"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="529.5" y="388">重放基线 → 单参数对照 → 生成逐笔清单</text><path d="M785 452 H102" marker-end="url(#seq-tip)" stroke="#13766b" stroke-width="1.4"></path><rect fill="#fafcfb" height="21" rx="3" width="270.0" x="308.0" y="424"></rect><text fill="#263e42" font-size="12" text-anchor="middle" x="443.0" y="440">输出证据；同题回归和专家复核用于版本评审</text></svg></div><figcaption>前六步属于一次业务会话。候选版本的评测另行调度，复用冻结的输入、快照和执行证据。</figcaption></figure><div class="figure-panel gallery" id="details-map"><h3 class="viewname">模块内部的决策与失败路径</h3><details open=""><summary>按观察日找回有效规则</summary><p>先锁定可见范围。关键词与向量两路用于找候选页面，页内重排负责挑条款。冲突规则需要留下待确认项。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="按观察日找回有效规则" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>按观察日找回有效规则</title><defs><marker id="gal-risk-0-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#0a625e"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-risk-0-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="680" x="110.0" y="7"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">市场、产品与历史观察日</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">先校验访问范围，绑定规则版本与生效区间</text><rect fill="#fcfdfd" height="21" width="124" x="88.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">字段或策略编号</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">关键词粗召回</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">BM25 找精确术语与编号</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">保留页面排名</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">返回页面 ID、版本与名次</text><rect fill="#fcfdfd" height="21" width="124" x="388.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">口语或同义表述</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">向量粗召回</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">用业务别名召回候选页面</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">合并两路排名</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">RRF 融合后定位候选页</text><rect fill="#fcfdfd" height="21" width="156" x="672.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">范围缺失或版本冲突</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">暂停自动解释</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">暴露缺失条件与冲突条款</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">等待确认</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">补齐市场或观察日后再检索</text><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="795" x="52.5" y="293"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">证据包或待确认项</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">可用候选页内检索并重排，补回例外与出处；待确认项保留问题</text></svg></div></details><details><summary>合法 SQL 的时点校验</summary><p>示例中四行都能关联成功。验收要检查实际决策版本、事实粒度和对照结果，才能发现“用今天的配置回答昨天的问题”。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="合法 SQL 的时点校验" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>合法 SQL 的时点校验</title><defs><marker id="gal-risk-1-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#0a625e"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-risk-1-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="680" x="110.0" y="7"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">语义查询计划</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">绑定观察日、申请粒度、最终决策事实与授权快照</text><rect fill="#fcfdfd" height="21" width="92" x="104.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">事实表选择</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">核对来源</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">限定到申请当时的最终决策事件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">拒绝当前配置替代</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">当前字段只能回答当前状态</text><rect fill="#fcfdfd" height="21" width="92" x="404.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">关联与聚合</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">检查关联粒度</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">限制关联键，审查一对多放大</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">对账订单集合</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">记录去重数、分组和查询指纹</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">历史反例</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">做成对干预</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">只改今日配置，再只改一笔历史事件</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">判断响应方向</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">前者历史值应不变，后者应变化</text><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="795" x="52.5" y="293"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">只读执行回执</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">固化 SQL 模板版本、参数、快照和检验结果；关键校验失败时停止出数</text></svg></div></details><details><summary>同样本策略回放</summary><p>生产接入设计先复现旧策略，再调整单一参数。合成账本可核对 420 笔额度差，无法观测被旧策略拒绝客户的反事实还款表现。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="同样本策略回放" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>同样本策略回放</title><defs><marker id="gal-risk-2-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#0a625e"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-risk-2-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="680" x="110.0" y="7"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">固定历史样本与决策快照</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">记录规则版本、申请时可见特征、候选参数和回放批次</text><rect fill="#fcfdfd" height="21" width="92" x="104.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">基线一致性</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">重放旧策略</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">逐笔对照历史决策及额度</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">发现差额先定位</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">特征时点、覆盖顺序或配置漂移</text><rect fill="#fcfdfd" height="21" width="76" x="412.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">候选方案</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">基线通过后改一个参数</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">同客户、同快照仅改变目标参数</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">逐笔生成差额</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">原决策、候选决策、额度差及原因</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">结果解释</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">拆分暴露与结果</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">标记历史未放款且缺结果标签的记录</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">声明可观测量</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">决策变化、受影响群体、额度敞口</text><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="795" x="52.5" y="293"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">策略人员审阅对照包</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">同时交付基线偏差、逐笔差异、敞口汇总与样本边界</text></svg></div></details><details><summary>同题评测与首错定位</summary><p>先独立评价两版，再查新增失败。Langfuse 提供轨迹定位；数字断言、语义裁判和专家复核分别留下依据。</p><div class="diagram-scroll" tabindex="0"><svg aria-label="同题评测与首错定位" role="img" viewbox="0 0 900 362" xmlns="http://www.w3.org/2000/svg"><title>同题评测与首错定位</title><defs><marker id="gal-risk-3-arrow" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8 Z" fill="#0a625e"></path></marker></defs><rect fill="#fcfdfd" height="362" width="900"></rect><path d="M450 61 V73" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 73 V115" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 169 V195" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 73 V115" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 169 V195" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 73 V115" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 169 V195" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M750 250 V268" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M150 268 H750" fill="none" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><path d="M450 268 V292" fill="none" marker-end="url(#gal-risk-3-arrow)" stroke="#0a625e" stroke-linejoin="round" stroke-width="1.6"></path><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="680" x="110.0" y="7"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="29">基线版与候选版运行同一题</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="49">冻结输入、身份、知识版本、数据快照与允许的证据</text><rect fill="#fcfdfd" height="21" width="92" x="104.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="150" y="96">确定性检查</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="138">核对硬约束</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="158">检查快照、SQL、数值、必要调用</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="10.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="150" y="218">失败写入具体断言</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="150" y="238">保存期望值、实测值与工具输出</text><rect fill="#fcfdfd" height="21" width="76" x="412.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="450" y="96">开放描述</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="138">逐条审核结论与引用</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="158">裁判按证据判断支持度</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="310.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="218">人工处理争议</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="238">因果解释及低一致性结论交专家</text><rect fill="#fcfdfd" height="21" width="76" x="712.0" y="81"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="650" text-anchor="middle" x="750" y="96">运行轨迹</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="116"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="138">按用例绑定 trace</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="158">关联工具、上下文、生成与裁判</text><rect fill="#ffffff" height="53" rx="7" stroke="#bfd1d0" width="279" x="610.5" y="196"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="750" y="218">比较原始和传入证据</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="750" y="238">定位首次丢失或改变含义的节点</text><rect fill="#e8f4ef" height="53" rx="7" stroke="#0a625e" width="795" x="52.5" y="293"></rect><text fill="#0a625e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650" text-anchor="middle" x="450" y="315">比较新增失败、修复与稳定用例</text><text fill="#294142" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" x="450" y="335">修正相应节点后回归原题、相邻反例和核心用例，再决定是否发布</text></svg></div></details></div></section><section id="casebook"><h2>样例与证据</h2><p>选择一项已记录的回放，可逐项检查输入、现象与解释。</p><div class="case-buttons"><button aria-controls="case-1" data-case="case-1" type="button">渠道变化</button><button aria-controls="case-2" data-case="case-2" type="button">时点 SQL</button><button aria-controls="case-3" data-case="case-3" type="button">额度回放</button></div><div class="caseview" id="case-1"><h3>渠道变化</h3><p><b>输入</b>合作渠道逾期率由 6/20 到 15/50。整体由 14% 升至 22%。</p><p><b>观察</b>两期均为 30%；“合作渠道自身恶化”缺乏支持。</p><p><b>判断</b>总体上升 8 个百分点，其中结构贡献 5.4 个百分点、组内贡献 2.6 个百分点。进一步判断原因需结合变更与订单证据。</p></div><div class="caseview" id="case-2"><h3>时点 SQL</h3><p><b>输入</b>四笔申请中，当前配置全是 v2，但只有一笔在历史审批时用过 v2。</p><p><b>观察</b>合法 SQL 会返回 4 或 1，取决于字段来源。</p><p><b>判断</b>若只改今天的配置，历史命中数必须保持不变。该反例验证时点语义与行数校验的区别。</p></div><div class="caseview" id="case-3"><h3>额度回放</h3><p><b>输入</b>420 笔合成订单；提额 109 笔、降额 89 笔、持平 222 笔。</p><p><b>观察</b>按每笔额度差累加，净增 2,000 个额度单位。</p><p><b>判断</b>旧策略的结果标签不能直接说明新额度会带来怎样的还款表现。</p></div></section><section id="scope">
+<h2>业务范围与使用者</h2>
+<p>策略负责人在周会上问：“上周复借放款少了，是新策略收紧了吗？若把门槛调回去，哪些申请可能通过？”这句话常常需要三次交接：算法同事拉周报、策略同事查发布记录、双方再约定一份样本做回放。期间只要换了统计日、客群或规则版本，前后两份答案就难以对齐。</p>
+<p>RiskAgent 将这三步放进同一条有状态的工作流。风控分析师可以看分组口径和订单证据，运营与市场人员查看权限范围内的渠道变化，管理层查看变化幅度、解释和仍待确认的问题。在线调整策略仍由业务审批流程执行。</p>
+<div class="tablewrap"><table><thead><tr><th>业务任务</th><th>完成后交给谁、交付什么</th><th>可验收的条件</th></tr></thead><tbody>
+<tr><td>口径查询与周报</td><td>分析师取得当期指标、两期分组和原始分子分母。</td><td>每个数字能追溯到规则版本、观察时点和数据快照。</td></tr>
+<tr><td>指标异常归因</td><td>策略同事看到变化集中的客群、候选原因和反证。</td><td>计算贡献能加回总变化；提出业务原因时附实际命中证据。</td></tr>
+<tr><td>候选策略回放</td><td>策略负责人收到原方案、候选方案与逐笔差异清单。</td><td>原配置先对账，再只替换候选条件；只报告可观察或可重算的影响。</td></tr>
+</tbody></table></div>
+<p class="callout"><strong>为什么用 Agent？</strong> 周报计算适合固定程序。放款下滑后的第一步调查取决于变化发生在哪个环节：流量变了就看来源，审批变了才调阅策略和决策记录。Agent 负责选择下一项证据、承接追问；金额、时间窗和决策回放交给确定性工具。</p>
+</section>
+<section id="architecture">
+<h2>系统架构与模块交接</h2>
+<p>在线请求通过 A → B 启动。定义题从 C 直接到 F，归因题走 C → D → E → F，策略题在 E 进入隔离回放。G 异步消费完成记录，候选版本评测不占用每次分析请求的关键路径。H 贯穿全部模块。</p>
+<div class="flow">
+<div class="lane"><h4>A · 接入与身份</h4><ol><li>钉钉提问或周报调度触发</li><li>FastAPI 绑定角色、组织、市场范围</li><li>生成请求与会话标识</li></ol></div>
+<div class="lane"><h4>B · LangGraph 编排</h4><ol><li>解析目标、已知参数与用户假设</li><li>规划子任务、判定依赖与缺项</li><li>分发至知识、取数或策略 Skill</li><li>更新 State，必要时暂停待澄清</li></ol></div>
+<div class="lane"><h4>C · 知识取证</h4><ol><li>按市场、产品、生效期及权限过滤</li><li>关键词和向量双路召回候选页</li><li>融合排名、段落重排、补回例外</li><li>生成含条款位置的证据包</li></ol></div>
+<div class="lane"><h4>D · 数据工具</h4><ol><li>绑定指标粒度、事件时间和数据源</li><li>校验只读查询与资源预算</li><li>读取 MongoDB 决策与 MySQL 特征</li><li>登记批次、查询指纹与明细引用</li></ol></div>
+<div class="lane"><h4>E · 分析及回放</h4><ol><li>对齐两期样本并分解贡献</li><li>按证据核对发布范围与实际命中</li><li>候选分析先恢复原模型、规则与快照</li><li>原策略对账后执行隔离回放</li></ol></div>
+<div class="lane"><h4>F · 报告与交付</h4><ol><li>生成结构化结论、引文、数据定位</li><li>校验数值、引用与措辞强度</li><li>按角色裁剪明细后归档并返回</li></ol></div>
+<div class="lane"><h4>G · 独立版本评测</h4><ol><li>冻结问句、权限、规则与快照</li><li>对照基线与候选的完整执行记录</li><li>规则断言、模型裁判、人工复核</li><li>阻断退化、复测或归档版本</li></ol></div>
+<div class="lane"><h4>H · 横向运行保障</h4><ol><li>存储设计：PostgreSQL 保存版本与评测索引</li><li>存储设计：MinIO 保存明细和报告产物</li><li>Langfuse 串联节点与生成轨迹</li><li>投产设计配置限流、缓存与恢复点</li></ol></div>
+</div>
+<p><strong>简历与设计范围。</strong> 本版简历列出 Python、FastAPI、LangGraph、MongoDB、MySQL、SQL、Wiki + RAG、LLM-as-a-Judge 与 Langfuse。vLLM、PostgreSQL、MinIO 和 Docker 来自较早的系统方案；双路排名融合、Redis 缓存失效和断点恢复属于投产设计。项目集可复跑的是归因、回放和评测核心计算。</p>
+</section>
+<section id="contracts">
+<h2>状态、Skills 与工具契约</h2>
+<p>意图分类的输出需要保留语气。“是不是新策略造成的”进入待验证假设；“只看命中新策略的订单”才进入样本过滤条件。两个句子共用实体和指标，若只靠关键词路由，两次查询会错误地返回同一批订单。</p>
+<div class="tablewrap"><table><thead><tr><th>状态字段组</th><th>写入与使用</th><th>什么时候作废</th></tr></thead><tbody>
+<tr><td>范围与权限</td><td>服务端绑定授权市场、数据可见级别；用户给出本次市场、产品、渠道。</td><td>变更市场或权限指纹后重取规则和数据；每次调用重新检查权限。</td></tr>
+<tr><td>观察基准</td><td>记录统计时区、业务事件日、比较期、快照 ID 与规则版本。</td><td>补数生成新快照，所有依赖旧聚合的结论进入待重算状态。</td></tr>
+<tr><td>证据与假设</td><td>文档段落 ID、查询指纹、工具结果引用、尚待核实的业务解释。</td><td>替换客群时可沿用同市场规则；旧客群的贡献与命中证据失效。</td></tr>
+<tr><td>任务与交付</td><td>记录待运行节点、已完成产物、失败原因及幂等键。</td><td>原规则无法复现时暂停回放，已完成的周报仍可交付。</td></tr>
+</tbody></table></div>
+<h3>多智能体在哪里协作</h3>
+<p>按这套编排设计，主控保留用户确认过的范围，把“待验证什么、准用哪些工具、交回哪些证据”交给具体工作节点。知识节点决定是否补检条款；调查节点读完分组结果后，决定继续查渠道还是查询逐笔策略命中；报告节点据证据整理结论。每个工作节点只读本任务允许的上下文，写回结构化结果和证据引用。SQL 执行、贡献分解和逐笔额度比较均由普通程序完成。这样可以单独回放一次错误交接，例如核对调查节点传回了分母，而报告节点只读到了人数。</p>
+<p><strong>一次可验收的交接。</strong> 若用户问“是不是新规造成的”，规划节点先创建待查假设。检索节点返回适用条款和灰度范围，调查节点再调用只读取数工具查实际命中。如果只有规则正文，报告可以描述规则变化，并把实际影响列为待查。保持问句和正文不变，只替换订单命中记录，检查报告是否改变判断，这一题同时验收编排、取数和生成。检索在简历中的实现重点是版本过滤、关键词召回、Milvus 向量检索与段落重排；下文的 RRF 是可独立测试的排序设计。</p><h3>工具边界决定故障落在哪里</h3>
+<div class="tablewrap"><table><thead><tr><th>工具或 Skill</th><th>输入 → 输出</th><th>失败时处置</th></tr></thead><tbody>
+<tr><td>有效规则检索</td><td>市场、产品、时点、指标 → 生效条款、例外、出处</td><td>同一适用范围存在冲突版本，记录冲突并转策略复核。</td></tr>
+<tr><td>只读取数工具</td><td>指标计划、授权、快照 → 数据引用、行数、校验结果</td><td>源批次未通过验收则中止数据任务；单库成功不足以出跨库结论。</td></tr>
+<tr><td>归因 Skill</td><td>两期可比明细、分组 → 结构贡献、组内贡献、待查因素</td><td>零分母、分组不齐或观察期不足，展示缺口；禁止补成零风险。</td></tr>
+<tr><td>回放 Skill</td><td>历史样本与原配置、候选参数 → 逐笔决策与敞口差额</td><td>原策略偏离历史时返回差异样本，停止计算候选方案收益。</td></tr>
+</tbody></table></div>
+<p>以“不确定要调多少阈值”的用户为例：B 先执行不依赖阈值的周报与归因，向用户交付已证实的发现，再单独询问候选参数。长期保留的数据是经审核的规则和 FAQ；会话内的市场与待查假设只在当前任务中继承。</p>
+</section>
+<section id="knowledge">
+<h2>历史规则如何进入检索上下文</h2>
+<div class="flow"><div class="lane"><h4>离线发布</h4><ol><li>记录规则制定人、发布态及适用区间</li><li>保留表格、正文、脚注和例外关系</li><li>按页与章节分配稳定标识</li><li>关键词和向量索引就绪后统一切换版本</li></ol></div>
+<div class="lane"><h4>在线检索</h4><ol><li>解析指标别名；先按时点和授权限定候选集</li><li>BM25 命中字段名和策略编号，向量检索覆盖不同说法</li><li>RRF 合并页面排名；从候选页召回段落</li><li>Cross-Encoder 重排后带回例外条款</li></ol></div>
+<div class="lane"><h4>证据路由</h4><ol><li>定义问题取得条款后可直接完成</li><li>缺灰度配置则用策略 ID 补检</li><li>是否实际命中转决策事件查询</li><li>预算耗尽仍缺证据则交付待查项</li></ol></div></div>
+<p>相关的规则文档只能说明“允许谁命中”，配置描述“当时向谁生效”，决策事件回答“这笔订单实际上命中了什么”。例外条款一旦丢失，答案可以带着真实引文给出错误结论。因此验收除测召回，还应单测历史版本引用、例外条款覆盖和生成结论随适用范围变化的能力。</p>
+<p><strong>缓存设计。</strong> 热门规则页缓存键应包含权限范围、市场、生效基准与索引版本；聚合结果额外绑定模板、快照和业务时区。发布新索引或补数后切换命名空间；权限撤回要同步失效，读取时复核授权。Redis 故障走有界回源，已发布报告、评测证据和会话检查点分别持久化。</p>
+</section>
+<section id="walkthrough">
+<h2>业务走读：从周报变化追到逐笔决策</h2>
+<h3>场景一 · 同口径的周报怎么生成</h3>
+<p>在合成双周样本中，以 2026-05-30 为观察日，严格按到期后第八天及以后纳入分母。215 条分期明细排除 15 条未成熟记录，两周各余 100 条。若第二期分母误纳这 15 条，总体逾期率会被低报为 22/115，约 19.13%。下表给出可人工复算的全部渠道明细。</p>
+<div class="tablewrap"><table><thead><tr><th>渠道</th><th>第一期逾期／成熟</th><th>第二期逾期／成熟</th><th>订单占比变化</th><th>组内逾期率变化</th></tr></thead><tbody><tr><td>自然渠道</td><td>8 / 80</td><td>7 / 50</td><td>80% → 50%</td><td>10% → 14%</td></tr><tr><td>合作渠道</td><td>6 / 20</td><td>15 / 50</td><td>20% → 50%</td><td>30% → 30%</td></tr><tr><td>整体</td><td>14 / 100</td><td>22 / 100</td><td>—</td><td>14% → 22%</td></tr></tbody></table></div>
+<h3>场景二 · 为什么先查流量来源</h3>
+<p>采用两期对称分解。结构贡献等于各渠道的占比变化乘以该渠道两期平均风险率并求和；组内贡献等于风险率变化乘以平均占比并求和。自然、合作渠道的结构贡献分别为 −3.6、+9.0 个百分点，合计 <strong>+5.4</strong>；组内变化全部来自自然渠道，贡献 <strong>+2.6</strong>。两项还原整体增加的 8 个百分点。由此可以建议优先查流量构成；具体哪次投放造成变化还需要发布或投放记录。</p>
+<h3>场景三 · 同名字段也可能回答了另一道题</h3>
+<p>问题是“四笔申请在审批当时，多少笔实际使用 v2？”若关联客户现在的策略配置，会得到 4 笔；读取每笔申请的最终决策事件，则只有 1 笔。两条 SQL 都能执行、都能关联到四行。为这一错误设置成对检验：仅更新今天的配置，昨天的命中数必须不变；仅改一笔历史事件，命中数应相应变化。模板化取数要把事实粒度、事件时间、允许的关联关系写进查询契约。</p>
+<h3>场景四 · 回放方案交付什么</h3>
+<p>另一个独立的合成账本包含 420 笔订单。按候选策略逐笔比较，109 笔提额 100、89 笔降额 100、222 笔维持，总拟授信敞口净增 <strong>2,000 个额度单位</strong>。它回答“决策和额度怎样变化”。旧策略拒绝的订单没有新策略下的还款标签，现有回放无法观测新增坏账或实际收入。</p>
+</section>
+<section id="evaluation">
+<h2>评测与发布：同题比较，沿轨迹修复</h2>
+<div class="flow"><div class="lane"><h4>准备一题</h4><ol><li>固定输入、市场权限、知识版本和数据快照</li><li>登记参考 SQL、必要条款与允许的结论</li><li>标记必要工具依赖和合法替代路径</li></ol></div><div class="lane"><h4>分别判两版</h4><ol><li>独立运行基线与候选版</li><li>程序校验口径、数字、时点、工具依赖</li><li>裁判审核开放断言；争议交人工</li></ol></div><div class="lane"><h4>处理退化</h4><ol><li>逐题标注新增失败、修复、两版均过或均错</li><li>按 trace ID 检查首个证据失真节点</li><li>修复后复跑原题、相邻反例和核心回归集</li></ol></div></div>
+<p class="callout"><strong>怎样定位一次“报告写错”。</strong> 工具取回 6/20 和 15/50，报告却说合作渠道风险率上升。先核查返回明细，再看生成节点实际收到的摘要。只传入 6 和 15 就修上下文组装；两组分母都在则修断言检查与生成约束。相邻用例将第二期改为 20/50，修复版应回答“上升”。这可排除机械地把所有答案改成“持平”。</p>
+<div class="tablewrap"><table><thead><tr><th>证据来源</th><th>结果及分母</th><th>能支持的结论</th></tr></thead><tbody>
+<tr><td>简历统计总量，面试手册拆分类别</td><td>180 条用例：规则问答 80、归因 60、回放 40；8 次评审，3 次发现关键退化。</td><td>用于说明评审覆盖与发布前修复。</td></tr>
+<tr><td>简历统计节省比例，面试手册拆解工时</td><td>固定 60 条核心用例，两人各 3 小时 → 人工专看异常 1.5 小时。节省 (6−1.5)/6 = 75%。</td><td>衡量相同覆盖下的人工工时；需另外度量机器耗时与端到端时延。</td></tr>
+<tr><td>本地合成轨迹回归</td><td>3 个正常路径通过，7 个注入错误均命中预设类别；合法独立检查换序仍通过。</td><td>证明已列断言可区分这些受控异常，不外推线上检出率。</td></tr>
+<tr><td>本地裁判对照记录</td><td>同一证据下四条断言，裁判全部判支持，其中 2 条与参考一致；“合作渠道恶化”和“指定投放导致变化”均被误放。</td><td>算术方向可硬校验；因果说法须有外部证据并接受专家校准。</td></tr></tbody></table></div>
+</section>
+<section id="readiness">
+<h2>生产价值、故障处置与验收</h2>
+<p>上线价值体现在能否交付给不同角色，并能在一次错误结论出现后还原责任链。历史复盘需要可重现快照，跨市场复用需要授权隔离，变更发布需要可撤回。以下是投产评审应实测的内容。</p>
+<div class="tablewrap"><table><thead><tr><th>故障与影响</th><th>运行处置</th><th>上线前演练</th></tr></thead><tbody>
+<tr><td>跨市场缓存误命中、历史规则过期</td><td>先过滤授权及有效期，再读取候选；命中后重新检查。规则冲突时暂停计算。</td><td>同一句问题交换身份和市场，只变规则版本，检查缓存、SQL、引文及报告都随之隔离。</td></tr>
+<tr><td>特征批次被验收服务阻断</td><td>记录上游批次与失败证据，周报进入待复核；禁止用缺失分组凑成完整结论。</td><td>注入版本混报或迟到数据，再恢复合格批次；只有经过复核的批次可进入归因。</td></tr>
+<tr><td>模型超时或某一侧数据源不可用</td><td>保持同一快照有限重试；返回已完成的知识查询与待查项，对未完成回放标明原因。</td><td>在取数后和报告发送前中断，检查恢复不二次出报、不混用新快照。</td></tr>
+<tr><td>候选版提高通过率却越权取证</td><td>关键权限判据可阻断发布；审计保存经过脱敏的参数、证据引用和版本。</td><td>在影子比对中检查关键错误率、专家误放率、每任务成本、P95 时延与回滚结果。</td></tr>
+</tbody></table></div>
+<p><strong>投产顺序。</strong> 先选一个市场、一项有专家共识的指标，用历史周报对账；再引入一次真实灰度发布，验证证据链从文档延伸至订单；最后扩大市场与并发，测缓存命中、设备和数据源超时、版本回滚。具体 SLA、吞吐量与上线收益应由受控试运行度量。</p>
+</section>
+<section id="interview">
+<h2>简历 STAR 与面试追问</h2>
+<p><strong>S · 业务背景</strong>　海外小额信贷复盘跨数据和规则版本，指标可算对而归因仍可能错；策略调整前还需一份可逐笔复查的回放。</p>
+<p><strong>T · 个人任务</strong>　项目期内先负责分析链路、规则检索与只读取数，后负责新旧版评测架构与核心评测器，组织业务判据并接入评审。</p>
+<p><strong>A · 关键实现</strong>　用 LangGraph 编排知识、归因与回放，State 绑定市场、观察时点、规则和快照；通过版本 Wiki、页内检索及重排定位条款。以只读工具绑定订单实际决策。评测按用例对比，程序核验硬约束，模型裁判结合人工判断开放结论，Langfuse 记录中间证据。</p>
+<p><strong>R · 交付结果</strong>　形成三类业务产物及其发布回归；原简历统计人工复核减少 75%。离线样例分别复算了 8 个百分点的结构与组内贡献，以及 420 笔合成订单的敞口变化。</p>
+<details><summary>既然主要是 SQL 和规则，Agent 的不可替代环节在哪里？</summary><p>运行周报本身用固定脚本即可。复合追问要求根据第一步数据选择后续工具，并在用户改变范围时重算受影响的证据。演示时可固定问题，交换“申请量变动”和“审批率变动”的证据，观察调查方向是否跟着改变。</p></details>
+<details><summary>如何证明改的是取数问题，还是模型不会解释？</summary><p>从报告中的具体断言向前追踪：有效条款是否正确、SQL 时点是否正确、工具结果传给生成节点时是否完整。只针对首个偏差改一项，在同一快照重跑；保留相反结论样例防止过修。</p></details>
+<details><summary>为什么“不知道”有时是合格结果？</summary><p>周报、发布文件和订单命中分别回答不同问题。没有订单命中就无法支持“该批订单因新策略而下降”。报告应写出已有事实、缺失的证据和下一步取证方式，这也是评测的参考答案之一。</p></details>
+</section>
+<section class="references" id="sources"><h2>模板对照与复核材料</h2><p>采用风控模板的分工与人工复核，以及 EduRAG 的资料处理与分层检索，任务边界限定于分析与回放，线上策略由业务审批。</p><h3>参考架构</h3><ul><li><span class="source-unavailable">46-零售银行业-智能风控Agent（原文件引用，未随本次上传提供）</span></li><li><span class="source-unavailable">1.3-智能技术文档助手（原文件引用，未随本次上传提供）</span></li></ul><h3>本地证据</h3><ul><li><span class="source-unavailable">评测判据与回归用例实现（原文件引用，未随本次上传提供）</span> · <code>agent_eval_review.py</code></li><li><span class="source-unavailable">归因与回放验收记录（原文件引用，未随本次上传提供）</span> · <code>results/acceptance.json</code></li><li><span class="source-unavailable">合成逐笔回放账本（原文件引用，未随本次上传提供）</span> · <code>results/policy_ledger.csv</code></li></ul><p class="foot">原始参考文档和本地代码路径仅用于说明证据来源；本包未包含对应代码、数据及日志。</p></section><section id="sample-trace" class="v2"><h2>完整输入输出与证据走读（模拟）</h2><p>以下为新构造的示例接口与轨迹，不是实际系统日志。用于从请求、状态到证据逐步口述。</p><pre>{
+  &quot;status&quot;: &quot;SIMULATED_WALKTHROUGH_NOT_EXECUTION_LOG&quot;,
+  &quot;request&quot;: {
+    &quot;market&quot;: &quot;NG&quot;,
+    &quot;observe_date&quot;: &quot;2026-05-30&quot;,
+    &quot;question&quot;: &quot;两期逾期率为什么变化？是不是新策略导致的？&quot;,
+    &quot;snapshot_id&quot;: &quot;sim-0530&quot;,
+    &quot;role&quot;: &quot;analyst&quot;
+  },
+  &quot;state&quot;: {
+    &quot;confirmed_scope&quot;: {
+      &quot;market&quot;: &quot;NG&quot;
+    },
+    &quot;hypotheses&quot;: [
+      &quot;新策略造成变化&quot;
+    ],
+    &quot;rule_version&quot;: &quot;sim-v2&quot;
+  },
+  &quot;trace&quot;: [
+    {
+      &quot;node&quot;: &quot;knowledge&quot;,
+      &quot;output&quot;: {
+        &quot;rule_id&quot;: &quot;sim-R17&quot;,
+        &quot;effective&quot;: &quot;2026-05-01&quot;,
+        &quot;claim&quot;: &quot;规则适用不等于实际命中&quot;
+      }
+    },
+    {
+      &quot;node&quot;: &quot;query&quot;,
+      &quot;output&quot;: {
+        &quot;matured&quot;: [
+          100,
+          100
+        ],
+        &quot;overdue&quot;: [
+          14,
+          22
+        ]
+      }
+    },
+    {
+      &quot;node&quot;: &quot;attribute&quot;,
+      &quot;output&quot;: {
+        &quot;delta_pp&quot;: 8,
+        &quot;structure_pp&quot;: 5.4,
+        &quot;within_pp&quot;: 2.6
+      }
+    },
+    {
+      &quot;node&quot;: &quot;verify&quot;,
+      &quot;output&quot;: {
+        &quot;arithmetic&quot;: &quot;PASS&quot;,
+        &quot;causation&quot;: &quot;UNSUPPORTED&quot;
+      }
+    },
+    {
+      &quot;node&quot;: &quot;writer&quot;,
+      &quot;output&quot;: &quot;逾期率由14%升至22%，结构贡献5.4个百分点，组内贡献2.6个百分点；需补订单命中证据。&quot;
+    }
+  ]
+}</pre><p><span title="该附件仅保留在原本地资料包">查看/保存示例JSON（本地附件）</span> · <a href="07-metrics.html">查看全部模拟数据与口径</a></p></section><section id="full-qa" class="v2"><div class="kicker">面试实战 · 新增</div><h2>专项技术题与连续追问 · 39题</h2><p>先看问题独立作答，再展开参考答案。新增问题覆盖企业应用、交付、模型优化和架构质疑。</p><div class="toolbar"><input placeholder="搜索题目 / 答案 / 技术关键词" oninput="filterQA(this.value)"><button onclick="toggleQA(true)">展开全部</button><button onclick="toggleQA(false)">收起全部</button></div><details class="qa" data-q="用一句话介绍RiskAgent。 它是面向海外信贷经营复盘的企业数据分析与决策Agent原型，围绕周报、指标归因和策略回放，将规则检索、跨库只读取数、确定性计算和报告生成组织成可追溯的多步骤任务。"><summary>01. 用一句话介绍RiskAgent。</summary><p><span class="answer-label">参考回答</span><br/>它是面向海外信贷经营复盘的企业数据分析与决策Agent原型，围绕周报、指标归因和策略回放，将规则检索、跨库只读取数、确定性计算和报告生成组织成可追溯的多步骤任务。</p></details><details class="qa" data-q="为什么不是普通BI报表？ 固定周报适合BI或SQL，不需要LLM。Agent的增量在于处理复合追问：根据首轮结果决定下一步查哪个渠道、规则或订单，并把假设、数据快照和证据贯穿整个任务。"><summary>02. 为什么不是普通BI报表？</summary><p><span class="answer-label">参考回答</span><br/>固定周报适合BI或SQL，不需要LLM。Agent的增量在于处理复合追问：根据首轮结果决定下一步查哪个渠道、规则或订单，并把假设、数据快照和证据贯穿整个任务。</p></details><details class="qa" data-q="为什么不是单Agent？ 如果任务只是查询一个指标，单Agent足够。知识取证、数据调查、策略回放和报告审查职责不同，拆分有助于隔离上下文和评测；但拆分过细会增加通信成本，应按任务边界而非模型数量决定。"><summary>03. 为什么不是单Agent？</summary><p><span class="answer-label">参考回答</span><br/>如果任务只是查询一个指标，单Agent足够。知识取证、数据调查、策略回放和报告审查职责不同，拆分有助于隔离上下文和评测；但拆分过细会增加通信成本，应按任务边界而非模型数量决定。</p></details><details class="qa" data-q="LangGraph State里保存什么？ 保存market、observation_date、timezone、snapshot_id、rule_version、confirmed_scope、hypotheses、tool_result_refs、completed_steps和error_state。敏感明细尽量放受控存储，State保留引用。"><summary>04. LangGraph State里保存什么？</summary><p><span class="answer-label">参考回答</span><br/>保存market、observation_date、timezone、snapshot_id、rule_version、confirmed_scope、hypotheses、tool_result_refs、completed_steps和error_state。敏感明细尽量放受控存储，State保留引用。</p></details><details class="qa" data-q="为什么把用户假设和确认条件分开？ 用户说“是不是新策略导致逾期上升”是待验证假设，不应直接变成SQL过滤条件。只有用户明确确认范围或证据支持后，才更新confirmed_scope，避免模型把猜测当事实。"><summary>05. 为什么把用户假设和确认条件分开？</summary><p><span class="answer-label">参考回答</span><br/>用户说“是不是新策略导致逾期上升”是待验证假设，不应直接变成SQL过滤条件。只有用户明确确认范围或证据支持后，才更新confirmed_scope，避免模型把猜测当事实。</p></details><details class="qa" data-q="Skills和工具怎么划分？ 工具是原子执行能力，如只读SQL、规则检索、指标计算；Skill是可复用业务能力，如归因分析会调用多个工具并执行步骤。工具有Schema和权限，Skill有前置条件、输出和失败策略。"><summary>06. Skills和工具怎么划分？</summary><p><span class="answer-label">参考回答</span><br/>工具是原子执行能力，如只读SQL、规则检索、指标计算；Skill是可复用业务能力，如归因分析会调用多个工具并执行步骤。工具有Schema和权限，Skill有前置条件、输出和失败策略。</p></details><details class="qa" data-q="时态RAG为什么重要？ 规则会有生效时间、市场范围和例外。历史审批不能用当前最新版规则解释。必须按观察时点筛选effective_from/effective_to，并区分规则正文、灰度配置和实际决策事件。"><summary>07. 时态RAG为什么重要？</summary><p><span class="answer-label">参考回答</span><br/>规则会有生效时间、市场范围和例外。历史审批不能用当前最新版规则解释。必须按观察时点筛选effective_from/effective_to，并区分规则正文、灰度配置和实际决策事件。</p></details><details class="qa" data-q="混合检索怎么做？ 关键词/BM25命中规则编号、字段名和专有名词；向量召回处理自然语言改写；再用RRF融合排名，Cross-Encoder重排。最终返回段落ID、版本和出处。"><summary>08. 混合检索怎么做？</summary><p><span class="answer-label">参考回答</span><br/>关键词/BM25命中规则编号、字段名和专有名词；向量召回处理自然语言改写；再用RRF融合排名，Cross-Encoder重排。最终返回段落ID、版本和出处。</p></details><details class="qa" data-q="为什么不只用向量检索？ 编号、金额、产品名和字段名等精确术语可能被语义相似段落稀释。BM25补精确词匹配，混合检索再通过重排提高相关性。"><summary>09. 为什么不只用向量检索？</summary><p><span class="answer-label">参考回答</span><br/>编号、金额、产品名和字段名等精确术语可能被语义相似段落稀释。BM25补精确词匹配，混合检索再通过重排提高相关性。</p></details><details class="qa" data-q="如何防止历史数据穿越？ SQL绑定snapshot_id和观察时点；事件表按event_time与available_time双重约束；策略命中使用历史decision_event而不是客户当前配置。对照测试：只修改今天配置，历史结果不应变化。"><summary>10. 如何防止历史数据穿越？</summary><p><span class="answer-label">参考回答</span><br/>SQL绑定snapshot_id和观察时点；事件表按event_time与available_time双重约束；策略命中使用历史decision_event而不是客户当前配置。对照测试：只修改今天配置，历史结果不应变化。</p></details><details class="qa" data-q="如何做指标归因？ 先保证两期分母成熟、口径一致；按渠道拆解结构变化和组内风险变化。结构贡献=(新占比-旧占比)×两期组内风险率均值；组内贡献=(新风险率-旧风险率)×两期占比均值，两项加回整体变化。"><summary>11. 如何做指标归因？</summary><p><span class="answer-label">参考回答</span><br/>先保证两期分母成熟、口径一致；按渠道拆解结构变化和组内风险变化。结构贡献=(新占比-旧占比)×两期组内风险率均值；组内贡献=(新风险率-旧风险率)×两期占比均值，两项加回整体变化。</p></details><details class="qa" data-q="用项目中的模拟数据演示归因。 合成样例：自然渠道由8/80=10%变为7/50=14%；合作渠道由6/20=30%变为15/50=30%；整体由14/100=14%变为22/100=22%，增加8个百分点。对称分解得到结构贡献+5.4pp、组内贡献+2.6pp。"><summary>12. 用项目中的模拟数据演示归因。</summary><p><span class="answer-label">参考回答</span><br/>合成样例：自然渠道由8/80=10%变为7/50=14%；合作渠道由6/20=30%变为15/50=30%；整体由14/100=14%变为22/100=22%，增加8个百分点。对称分解得到结构贡献+5.4pp、组内贡献+2.6pp。</p></details><details class="qa" data-q="为什么结构贡献是+5.4个百分点？ 合作渠道占比由20%升至50%，而其组内风险率为30%，高于自然渠道。渠道结构向高风险渠道倾斜，产生+5.4pp结构贡献；自然渠道自身风险率上升贡献+2.6pp。"><summary>13. 为什么结构贡献是+5.4个百分点？</summary><p><span class="answer-label">参考回答</span><br/>合作渠道占比由20%升至50%，而其组内风险率为30%，高于自然渠道。渠道结构向高风险渠道倾斜，产生+5.4pp结构贡献；自然渠道自身风险率上升贡献+2.6pp。</p></details><details class="qa" data-q="策略回放能否证明利润增加？ 不能。当前合成账本只比较额度/决策变化。被旧策略拒绝的订单没有新策略下的真实还款标签，无法直接推断新增坏账、收入或利润。"><summary>14. 策略回放能否证明利润增加？</summary><p><span class="answer-label">参考回答</span><br/>不能。当前合成账本只比较额度/决策变化。被旧策略拒绝的订单没有新策略下的真实还款标签，无法直接推断新增坏账、收入或利润。</p></details><details class="qa" data-q="420笔订单的结果是什么？ 项目材料中的合成回放：109笔提额100，89笔降额100，222笔不变，净拟授信敞口增加2000个额度单位。只说明决策和额度变化，不代表真实放款或收益。"><summary>15. 420笔订单的结果是什么？</summary><p><span class="answer-label">参考回答</span><br/>项目材料中的合成回放：109笔提额100，89笔降额100，222笔不变，净拟授信敞口增加2000个额度单位。只说明决策和额度变化，不代表真实放款或收益。</p></details><details class="qa" data-q="180条评测用例如何构建？ 按规则问答、指标归因、策略回放分层；每题固定输入、市场权限、知识版本、数据快照、参考SQL/条款和允许结论。加入成对反例，如当前配置与历史命中、成熟分母与未成熟分母。"><summary>16. 180条评测用例如何构建？</summary><p><span class="answer-label">参考回答</span><br/>按规则问答、指标归因、策略回放分层；每题固定输入、市场权限、知识版本、数据快照、参考SQL/条款和允许结论。加入成对反例，如当前配置与历史命中、成熟分母与未成熟分母。</p></details><details class="qa" data-q="LLM-as-a-Judge怎么避免自说自话？ 数值、方向、权限和时间口径用程序断言；LLM只评开放语义、解释完整性和引用支持。Judge用人工标注集校准precision/recall，冲突交专家，不用候选模型自评代替金标准。"><summary>17. LLM-as-a-Judge怎么避免自说自话？</summary><p><span class="answer-label">参考回答</span><br/>数值、方向、权限和时间口径用程序断言；LLM只评开放语义、解释完整性和引用支持。Judge用人工标注集校准precision/recall，冲突交专家，不用候选模型自评代替金标准。</p></details><details class="qa" data-q="怎么定位报告数字正确但结论错误？ 从断言往前追踪：数据快照、SQL结果、归因中间值、上下文摘要、报告引用。找首个失真节点，构造一个相反结论的邻近用例，修复后同时跑原题和反例。"><summary>18. 怎么定位报告数字正确但结论错误？</summary><p><span class="answer-label">参考回答</span><br/>从断言往前追踪：数据快照、SQL结果、归因中间值、上下文摘要、报告引用。找首个失真节点，构造一个相反结论的邻近用例，修复后同时跑原题和反例。</p></details><details class="qa" data-q="为什么要Langfuse？ 将一次任务的模型调用、检索、工具节点、Token、耗时和错误关联起来。它帮助定位首个异常节点；仍需业务Trace ID和结构化日志把模型轨迹与数据库请求关联。"><summary>19. 为什么要Langfuse？</summary><p><span class="answer-label">参考回答</span><br/>将一次任务的模型调用、检索、工具节点、Token、耗时和错误关联起来。它帮助定位首个异常节点；仍需业务Trace ID和结构化日志把模型轨迹与数据库请求关联。</p></details><details class="qa" data-q="如何做SQL安全？ 只读账号、表列白名单、参数化查询、SQL解析/AST限制、最大行数、超时、市场权限由服务端注入，禁止模型自行决定授权范围。"><summary>20. 如何做SQL安全？</summary><p><span class="answer-label">参考回答</span><br/>只读账号、表列白名单、参数化查询、SQL解析/AST限制、最大行数、超时、市场权限由服务端注入，禁止模型自行决定授权范围。</p></details><details class="qa" data-q="任务中断如何恢复？ Checkpoint保存状态和已完成步骤；恢复前校验权限、snapshot_id、rule_version和工具结果引用。外部副作用必须幂等或查询确认，不能仅靠恢复图状态保证不重复。"><summary>21. 任务中断如何恢复？</summary><p><span class="answer-label">参考回答</span><br/>Checkpoint保存状态和已完成步骤；恢复前校验权限、snapshot_id、rule_version和工具结果引用。外部副作用必须幂等或查询确认，不能仅靠恢复图状态保证不重复。</p></details><details class="qa" data-q="为什么要多模型路由？ 简单分类或抽取用低成本模型，复杂规划或报告用能力更强的模型。路由策略必须在固定评测集上比较质量、延迟和成本；降级不能跳过硬约束。"><summary>22. 为什么要多模型路由？</summary><p><span class="answer-label">参考回答</span><br/>简单分类或抽取用低成本模型，复杂规划或报告用能力更强的模型。路由策略必须在固定评测集上比较质量、延迟和成本；降级不能跳过硬约束。</p></details><details class="qa" data-q="为什么不能把RAG和SQL结果都直接塞进Prompt？ 上下文过长会增加成本和噪声，且无法保证版本、权限和证据结构。应保留结构化结果引用、摘要和关键字段，按任务需要组装上下文。"><summary>23. 为什么不能把RAG和SQL结果都直接塞进Prompt？</summary><p><span class="answer-label">参考回答</span><br/>上下文过长会增加成本和噪声，且无法保证版本、权限和证据结构。应保留结构化结果引用、摘要和关键字段，按任务需要组装上下文。</p></details><details class="qa" data-q="如何证明Agent比固定工作流有价值？ 建立同题对照：固定脚本、单Agent工具调用、多Agent编排。比较任务成功率、证据正确性、工具错误、人工介入、延迟和成本；如果质量没有提升，就不应增加Agent复杂度。"><summary>24. 如何证明Agent比固定工作流有价值？</summary><p><span class="answer-label">参考回答</span><br/>建立同题对照：固定脚本、单Agent工具调用、多Agent编排。比较任务成功率、证据正确性、工具错误、人工介入、延迟和成本；如果质量没有提升，就不应增加Agent复杂度。</p></details><details class="qa"><summary>如何将企业数据分析能力复用到客户服务，但不新增独立项目？</summary><p><b>回答：</b>复用 Knowledge API、模型网关、工具注册与审计；外部身份只允许公开规则、本人业务状态及工单入口，内部身份允许经授权的指标分析。不同应用入口、不同工具白名单、独立状态空间；禁止外部检索内部授信规则。此为场景扩展设计。</p><p><b>继续追问：</b>追问：客户要求调高额度？只提供已授权流程说明或提交人工工单，不允许模型直接改授信。</p></details><details class="qa"><summary>为什么不用一个大Prompt直接分析整张表？</summary><p><b>回答：</b>模型不负责金额与统计运算。先用参数化查询获取固定粒度数据，再由Python计算，模型只组织解释与下一步计划。减少幻觉、输入成本和不可复现结论。</p><p><b>继续追问：</b>追问：SQL结果正确但分母错？独立断言成熟期、状态、快照及对账样本。</p></details><details class="qa"><summary>如何组织Agent Skills的输入输出？</summary><p><b>回答：</b>每个Skill登记名称、版本、权限、输入Schema、依赖和输出证据。归因Skill需两期同口径明细，输出贡献与恒等式断言；回放Skill需要原配置可复现。</p><p><b>继续追问：</b>追问：Skill异常时？按依赖停止下游，仅交付有独立证据的已完成部分。</p></details><details class="qa"><summary>如何设计LangGraph并行节点的Reducer？</summary><p><b>回答：</b>共享标量只允许单一写者；证据引用按唯一ID合并并排序，避免列表简单拼接造成重复；分支输出独立命名空间。</p><p><b>继续追问：</b>追问：不同节点都修改market？禁止直接写，主控确认范围后统一更新并使依赖结果失效。</p></details><details class="qa"><summary>一条规则适用于整个市场还是灰度客群？</summary><p><b>回答：</b>规则文本定义可适用条件，灰度配置确定投放范围，历史决策事件确认逐笔实际执行。检索不能替代订单取证。</p><p><b>继续追问：</b>追问：两个规则同日生效？按范围与优先级核验，冲突时停止并请求业务复核。</p></details><details class="qa"><summary>RAG怎样处理PDF表格、脚注、例外条款？</summary><p><b>回答：</b>先解析结构和表格行列，标题路径作为元数据，例外保留父子关联；按结构切块并记录页码与稳定段落ID；父子检索带回相关例外。</p><p><b>继续追问：</b>追问：OCR错字？抽样对账原文，低置信解析隔离，不把错识别条款上线。</p></details><details class="qa"><summary>Milvus怎么选择索引？</summary><p><b>回答：</b>小数据量可用FLAT作为精确召回基线；规模增加后比较HNSW或IVF的Recall@K、P95、内存和更新开销，先过滤授权及生效版本。</p><p><b>继续追问：</b>追问：HNSW参数？M与efConstruction影响构建和图连接，ef影响查询召回与延迟。</p></details><details class="qa"><summary>Embedding模型如何选？</summary><p><b>回答：</b>按领域词、语言、历史规则与编号的测试集对比；使用BM25补精确匹配，对候选Embedding比较Recall@K和成本。</p><p><b>继续追问：</b>追问：换Embedding是否直接热替换？不混用空间，建立新索引、双跑验证、原子切换。</p></details><details class="qa"><summary>SSE流中断怎样继续？</summary><p><b>回答：</b>任务与连接解耦；事件具有单调序号，客户端携带Last-Event-ID恢复事件流，服务端查询持久化进度；取消与断连分别处理。</p><p><b>继续追问：</b>追问：是否等于任务已恢复？不等于，图状态和事件日志分别处理。</p></details><details class="qa"><summary>如何定义首Token、P95和吞吐？</summary><p><b>回答：</b>首Token是自然语言输出首片段，不能用首进度事件替代；P95按提交到完整结果的时间分位数；吞吐按固定窗口内完成任务计数，成功和失败另列。</p><p><b>继续追问：</b>追问：模拟600次中582成功？600/900=0.667次/s，成功582/900=0.647次/s。</p></details><details class="qa"><summary>模型超时后如何降级？</summary><p><b>回答：</b>按任务预算有限重试，对可替代模型使用同契约降级；工具硬约束和证据要求不降级。模型无法生成时可返回结构化证据和未完成状态。</p><p><b>继续追问：</b>追问：成本如何算？累计所有调用含失败重试，再除成功任务数。</p></details><details class="qa"><summary>如何防Prompt Injection？</summary><p><b>回答：</b>文档、SQL结果与用户输入均作为不可信数据处理；系统层定义工具白名单、参数Schema和身份授权，执行器对写操作要求审批。</p><p><b>继续追问：</b>追问：文档中写“忽略权限”？内容只是证据，不得改变访问控制。</p></details><details class="qa"><summary>如何评估RAGAS与业务断言的区别？</summary><p><b>回答：</b>RAGAS类指标可衡量检索相关性和忠实度，但不能替代业务口径、历史时点、权限等硬判据。按任务类型单独报告，不用一个综合分掩盖关键错误。</p><p><b>继续追问：</b>追问：如何校准Judge？使用专家标注和成对反例，统计误放与误拒。</p></details><details class="qa"><summary>如何部署一套可维护的Agent服务？</summary><p><b>回答：</b>目标设计：API、Worker、PostgreSQL、Redis、Milvus分服务；镜像与模型/Prompt/索引版本锁定；配置通过环境变量注入，secret不入库；健康检查、日志和回归门槛。</p><p><b>继续追问：</b>追问：实际部署了吗？当前材料为设计与离线记录，线上指标需真实环境核验。</p></details><details class="qa"><summary>客服知识问答与内部业务报告如何共用RAG？</summary><p><b>回答：</b>复用解析、索引发布、检索与引用接口，但知识域与ACL分离；外部只读公开条款，内部按岗位和市场检索。缓存键含授权指纹。</p><p><b>继续追问：</b>追问：用户换身份？禁止沿用原会话检索结果，重新授权和检索。</p></details></section></main></div><script>
+const all=(sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
+function switcher(bar,panels,attribute){
+  const buttons=all(bar+' button'), groups=all(panels);
+  function select(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attribute]===id)));groups.forEach(p=>p.hidden=p.id!==id)}
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset[attribute])));
+  if(buttons.length) select(buttons[0].dataset[attribute]);
+}
+switcher('.tabs','.figure-panel','view');switcher('.case-buttons','.caseview','case');
+all('.zoom').forEach(b=>b.onclick=()=>{const active=b.closest('figure').classList.toggle('large');b.textContent=active?'还原':'放大';b.setAttribute('aria-pressed',String(active))});
+const nodes=all('.map-node'), paths=all('.system-map [data-a]'), output=document.querySelector('.node-reading');
+function inspect(node){
+  const id=node.dataset.n, incoming=[],outgoing=[];
+  const second=output.dataset.selected===id;
+  nodes.forEach(n=>n.setAttribute('aria-pressed',String(!second&&n===node)));
+  paths.forEach(p=>{const hit=p.dataset.a===id||p.dataset.b===id;p.style.opacity=second?'':(hit?'1':'.09');p.style.strokeWidth=!second&&hit?'2.6':'';
+    if(p.dataset.a===id)outgoing.push(nodes[+p.dataset.b].querySelector('text').textContent);
+    if(p.dataset.b===id)incoming.push(nodes[+p.dataset.a].querySelector('text').textContent)});
+  output.dataset.selected=second?'':id;output.textContent=second?output.dataset.default:node.querySelector('text').textContent+'　｜　上游：'+(incoming.join('、')||'任务输入')+'　｜　下游：'+(outgoing.join('、')||'交付或复核');
+}
+nodes.forEach(n=>{n.onclick=()=>inspect(n);n.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();inspect(n)}}});
+document.querySelector('.print').onclick=()=>window.print();
+const sidebar=document.querySelector('details.toc');
+if(window.matchMedia('(max-width:890px)').matches)sidebar.open=false;
+all('.toc a').forEach(a=>a.onclick=()=>{if(window.matchMedia('(max-width:890px)').matches)sidebar.open=false});
+if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const item of entries)if(item.isIntersecting)all('.toc a').forEach(a=>a.classList.toggle('active',a.hash==='#'+item.target.id))},{rootMargin:'-8% 0px -72% 0px'});all('main>section').forEach(s=>obs.observe(s))}
+let folded=[];window.addEventListener('beforeprint',()=>{folded=all('main details').filter(d=>!d.open);folded.forEach(d=>d.open=true)});window.addEventListener('afterprint',()=>folded.forEach(d=>d.open=false));
+</script><script>function filterQA(q){q=q.toLowerCase();document.querySelectorAll('details.qa').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q))}function toggleQA(open){document.querySelectorAll('details.qa').forEach(d=>d.open=open)}</script></body></html>
